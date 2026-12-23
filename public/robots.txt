@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Sitemap: https://boston-keto-community.cjd15.chatgpt.site/sitemap.xml
