@@ -48,7 +48,7 @@ test("directory seeds only the requested public listings", () => {
 });
 
 test("homepage Boston photo is bundled locally", () => {
-  const photo = readFileSync(new URL("../public/images/boston-skyline-dusk.jpg", import.meta.url));
+  const photo = readFileSync(new URL("../public/images/boston-common-fall.jpg", import.meta.url));
   assert.ok(photo.length > 20_000);
   assert.equal(photo[0], 0xff);
   assert.equal(photo[1], 0xd8);

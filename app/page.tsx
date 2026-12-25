@@ -50,15 +50,15 @@ export default function Home() {
 
       <section className="boston-banner">
         <img
-          src="/images/boston-skyline-dusk.jpg"
-          alt="Boston skyline at dusk across the water"
+          src="/images/boston-common-fall.jpg"
+          alt="Boston Common in autumn with golden trees and fallen leaves"
           width={1600}
-          height={1067}
+          height={1200}
         />
         <p className="photo-credit">
-          Boston skyline at dusk. Photo:{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:Boston_skyline_at_dusk_November_2024.jpg" target="_blank" rel="noreferrer">
-            4300streetcar / Wikimedia Commons (CC BY 4.0)
+          Boston Common in autumn. Photo:{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:Boston_Common_in_the_fall_04.jpg" target="_blank" rel="noreferrer">
+            Dariusz Jemielniak / Wikimedia Commons (CC BY-SA 4.0)
           </a>
         </p>
       </section>
