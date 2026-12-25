@@ -1,0 +1,14 @@
+export function SiteFooter() {
+  return (
+    <footer>
+      <strong>Boston Keto Community</strong>
+      <span>Organized by Chris James · Greater Boston</span>
+      <span className="footer-links">
+        <a href="/events">Events</a>
+        <a href="/directory">Directory</a>
+        <a href="/meals">Meals</a>
+        <a href="/#contact">Contact</a>
+      </span>
+    </footer>
+  );
+}

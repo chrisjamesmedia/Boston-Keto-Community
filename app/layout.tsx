@@ -1,17 +1,23 @@
 import type { Metadata } from "next";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
+import { siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
-const siteUrl = "https://boston-keto-community.cjd15.chatgpt.site";
-const title = "Boston Keto Community | Keto Meal Prep in Somerville, MA";
-const description = "Join a Greater Boston keto meal prep collective with a shared private chef, weekly pickup in Somerville, delivery by arrangement, and optional community dinners. Target price under $20 per meal.";
+const title = "Boston Keto Community | Keto & Metabolic Therapies in Greater Boston";
+const description =
+  "A Greater Boston and online hub for keto and metabolic therapies: community events, a public provider directory, coaching, and a shared-chef meal-prep collective with weekly pickup in Somerville.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title,
+  title: {
+    default: title,
+    template: `%s`,
+  },
   description,
   alternates: { canonical: "/" },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
-  openGraph: { title, description, url: siteUrl, siteName: "Boston Keto Community", type: "website", locale: "en_US" },
+  openGraph: { title, description, url: siteUrl, siteName, type: "website", locale: "en_US" },
   twitter: { card: "summary", title, description },
 };
 
@@ -21,7 +27,7 @@ const structuredData = {
     {
       "@type": "Organization",
       "@id": siteUrl + "/#organization",
-      name: "Boston Keto Community",
+      name: siteName,
       url: siteUrl,
       description,
       areaServed: { "@type": "AdministrativeArea", name: "Greater Boston, Massachusetts" },
@@ -37,12 +43,30 @@ const structuredData = {
         { "@type": "City", name: "Somerville, Massachusetts" },
         { "@type": "AdministrativeArea", name: "Greater Boston, Massachusetts" },
       ],
-      url: siteUrl,
+      url: siteUrl + "/meals",
       description: "A founding-member collective for chef-prepared ketogenic meals, weekly pickup in Somerville, delivery by arrangement and optional community dinners.",
+    },
+    {
+      "@type": "WebSite",
+      "@id": siteUrl + "/#website",
+      name: siteName,
+      url: siteUrl,
+      description,
     },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en"><head><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} /></head><body>{children}</body></html>;
+  return (
+    <html lang="en">
+      <head>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }} />
+      </head>
+      <body>
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+      </body>
+    </html>
+  );
 }
