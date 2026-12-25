@@ -24,7 +24,7 @@ export function DirectorySubmitForm({ kind, heading }: DirectorySubmitFormProps)
         body: JSON.stringify({
           ...Object.fromEntries(fd),
           kind,
-          category: meal ? "Meal provider" : fd.get("category"),
+          category: meal ? "Meal Providers" : fd.get("category"),
           consent: fd.get("consent") === "on",
         }),
       });
@@ -73,6 +73,7 @@ export function DirectorySubmitForm({ kind, heading }: DirectorySubmitFormProps)
               <option>Dietitians</option>
               <option>Coaches</option>
               <option>Community Resources</option>
+              <option>Meal Providers</option>
             </select>
           </label>
         )}

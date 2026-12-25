@@ -5,6 +5,7 @@ import { communityEvents, eventMatchesFormat } from "../lib/events.ts";
 import { directoryListings } from "../lib/directory.ts";
 import { buildEventIcs, toIcsUtc } from "../lib/ics.ts";
 import { directorySubmissionSchema, eventSubmissionSchema } from "../lib/submissions.ts";
+import { mapCommunityApply } from "../lib/apply.ts";
 
 test("seeded events include the verified public listings", () => {
   const titles = communityEvents.map((event) => event.title);
@@ -26,8 +27,25 @@ test("event format filter treats hybrid as both in-person and online", () => {
 test("directory seeds only the requested public listings", () => {
   assert.deepEqual(
     directoryListings.map((listing) => listing.id),
-    ["mh2", "accord", "metabolic-collective", "bkc-coaching"],
+    [
+      "mh2",
+      "accord",
+      "advanced-ketogenic-therapies",
+      "metabolic-collective",
+      "metabolic-mind",
+      "dads-keto-kitchen",
+      "bkc-coaching",
+    ],
   );
+  assert.equal(directoryListings.find((listing) => listing.id === "dads-keto-kitchen")?.category, "Meal Providers");
+  assert.equal(directoryListings.find((listing) => listing.id === "advanced-ketogenic-therapies")?.category, "Dietitians");
+});
+
+test("homepage Boston photo is bundled locally", () => {
+  const photo = readFileSync(new URL("../public/images/boston-public-garden.jpg", import.meta.url));
+  assert.ok(photo.length > 20_000);
+  assert.equal(photo[0], 0xff);
+  assert.equal(photo[1], 0xd8);
 });
 
 test("dated events can be exported as ICS", () => {
@@ -59,7 +77,7 @@ test("event and directory submissions validate cleanly", () => {
     email: "alex@example.com",
     listingName: "Example Kitchen",
     kind: "meal",
-    category: "Meal provider",
+    category: "Meal Providers",
     location: "Worcester, MA",
     focus: "Keto meal prep",
     consent: true,
@@ -77,6 +95,18 @@ test("event and directory submissions validate cleanly", () => {
     consent: true,
   });
   assert.equal(rejected.success, false);
+});
+
+test("community apply maps onto existing application columns", () => {
+  const mapped = mapCommunityApply({
+    role: "Chef / meal provider",
+    participation: ["Somerville shared-chef meal collective", "Community events and dinners"],
+    reason: "I cook and would like to help.",
+  });
+  assert.equal(mapped.interest, "Chef or collaborator");
+  assert.equal(mapped.dinners, "Yes");
+  assert.equal(mapped.meals, "Not sure");
+  assert.match(mapped.reason, /Participation:/);
 });
 
 test("sitemap lists the new hub routes", () => {

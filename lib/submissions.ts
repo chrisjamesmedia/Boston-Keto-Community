@@ -19,7 +19,7 @@ export const directorySubmissionSchema = z.object({
   email: z.string().trim().email().max(254).transform((value) => value.toLowerCase()),
   listingName: z.string().trim().min(1).max(160),
   kind: z.enum(["provider", "meal"]),
-  category: z.enum(["Clinicians", "Dietitians", "Coaches", "Community Resources", "Meal provider"]),
+  category: z.enum(["Clinicians", "Dietitians", "Coaches", "Community Resources", "Meal Providers", "Meal provider"]),
   location: z.string().trim().min(1).max(160),
   url: z.string().trim().url().max(300).optional().or(z.literal("")),
   focus: z.string().trim().min(1).max(500),

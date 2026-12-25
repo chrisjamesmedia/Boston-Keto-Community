@@ -44,6 +44,12 @@ export const eventSubmissions = sqliteTable("event_submissions", {
   status: text("status").notNull().default("pending"),
   createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
 });
+export const emailSubscribers = sqliteTable("email_subscribers", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  email: text("email").notNull().unique(),
+  firstName: text("first_name").notNull().default(""),
+  createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
+});
 export const directorySubmissions = sqliteTable("directory_submissions", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   name: text("name").notNull(),

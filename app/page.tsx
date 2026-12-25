@@ -21,7 +21,7 @@ export default function Home() {
                 See upcoming events
               </a>
               <a className="secondary" href="#apply">
-                Apply to the meal collective
+                Apply to join
               </a>
             </div>
           </div>
@@ -48,6 +48,21 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="boston-banner">
+        <img
+          src="/images/boston-public-garden.jpg"
+          alt="Boston Public Garden lagoon with willows and the Back Bay skyline"
+          width={1600}
+          height={1000}
+        />
+        <p className="photo-credit">
+          Boston Public Garden and the Back Bay skyline. Photo:{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:Boston_Public_Garden_lagoon_and_Back_Bay_skyline,_Boston,_Massachusetts.jpg" target="_blank" rel="noreferrer">
+            Christian David / Wikimedia Commons (CC BY-SA 4.0)
+          </a>
+        </p>
+      </section>
+
       <section className="section pillars">
         <h2>Three ways in</h2>
         <div className="pillar-grid">
@@ -67,7 +82,7 @@ export default function Home() {
           </article>
           <article>
             <h3>Resource Directory</h3>
-            <p>Public clinicians, coaches, and community resources. Listings are informational and are not endorsements or medical advice.</p>
+            <p>Public clinicians, dietitians, coaches, meal providers, and community resources. Listings are informational and are not endorsements or medical advice.</p>
             <a className="secondary" href="/directory">
               Open the resource directory
             </a>
@@ -216,8 +231,8 @@ export default function Home() {
       <section id="apply" className="apply">
         <div className="apply-copy">
           <h2>Apply to join</h2>
-          <p>We are starting with a small group in Greater Boston.</p>
-          <p>Tell us what you are looking for and we will follow up about the menu, pickup in Somerville, and the sliding-scale membership contribution.</p>
+          <p>Boston Keto Community is a warm, grassroots place to connect with people practicing or exploring keto and metabolic therapies.</p>
+          <p>Tell us a little about yourself and how you would like to take part — events, peer support, meals, volunteering, or the longer-term community house vision. We will follow up as the community takes shape.</p>
         </div>
         <div className="form-card">
           <ApplyForm />

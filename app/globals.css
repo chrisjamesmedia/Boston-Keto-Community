@@ -56,6 +56,13 @@ h3{font-size:1.13rem;letter-spacing:-.01em}
 .fields .full{grid-column:1/-1}
 input,select,textarea{width:100%;min-height:45px;min-width:0;background:#fff;border:1px solid #adc1c5;border-radius:5px;padding:10px 12px;font-size:1rem;color:var(--ink)}
 textarea{resize:vertical}
+.check-group{border:0;padding:0;margin:0}
+.check-group legend{font-size:.92rem;font-weight:600;margin-bottom:8px}
+.check-group .consent,.fields .consent{flex-direction:row;align-items:flex-start;margin-top:8px}
+.newsletter{background:var(--sage);margin-top:28px}
+.newsletter-inner{max-width:1140px;margin:auto;padding:44px 40px;display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:start}
+.newsletter h2{margin-bottom:14px}
+.newsletter p{color:#315264;font-size:1.04rem}
 .consent{display:flex;gap:9px;align-items:flex-start;font-size:.9rem;line-height:1.45;margin-top:19px;color:var(--muted)}
 .consent input{width:17px;height:17px;min-height:0;flex-shrink:0;margin:3px 0 0;accent-color:var(--blue)}
 .submit{width:100%;margin-top:18px}
@@ -66,6 +73,11 @@ textarea{resize:vertical}
 footer{max-width:1140px;margin:auto;padding:26px 40px;display:flex;justify-content:space-between;gap:16px;font-size:.88rem;color:var(--muted);flex-wrap:wrap}
 footer a{text-decoration:underline}
 .footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.boston-banner{background:var(--deep);padding:0 0 18px}
+.boston-banner img{display:block;width:100%;height:min(52vw,460px);object-fit:cover;object-position:center 55%}
+.photo-credit,.footer-credit{max-width:1140px;margin:10px auto 0;padding:0 40px;font-size:.82rem;color:#d3e2e5}
+.photo-credit a,.footer-credit a{text-decoration:underline;text-underline-offset:3px}
+.footer-credit{padding:0;margin:0;color:var(--muted);flex-basis:100%}
 .page-hero{background:var(--deep);color:var(--cream)}
 .page-hero{max-width:none;padding:54px 40px 48px}
 .page-hero h1,.page-hero .intro{max-width:1140px;margin-left:auto;margin-right:auto}
@@ -97,7 +109,10 @@ footer a{text-decoration:underline}
   .weekly dl>div:nth-child(3){border-bottom:0}
   .weekly dd{font-size:1.06rem}
   .section,.page-hero{padding:30px 22px}
-  .how,.menu,.community-inner,.membership,.founder,.contact,.apply,.submit-block,.pillar-grid,.card-list,.card-list.compact{grid-template-columns:1fr;gap:18px}
+  .boston-banner img{height:min(62vw,320px)}
+  .photo-credit{padding:0 22px}
+  .how,.menu,.community-inner,.membership,.founder,.contact,.apply,.submit-block,.pillar-grid,.card-list,.card-list.compact,.newsletter-inner{grid-template-columns:1fr;gap:18px}
+  .newsletter-inner{padding:32px 22px}
   .community-inner{padding:32px 22px}
   .apply{padding:24px 20px;margin:15px 12px}
   .form-card,.contact-card{padding:17px}
