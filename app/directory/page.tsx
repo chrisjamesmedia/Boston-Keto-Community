@@ -13,7 +13,6 @@ export default function DirectoryPage() {
   return (
     <main>
       <section className="page-hero">
-        <p className="eyebrow">Providers, coaches, and community resources</p>
         <h1>Resource Directory</h1>
         <p className="intro">
           A short list of verified public clinicians, coaches, and community resources for people exploring keto and metabolic therapies in Greater Boston and online.

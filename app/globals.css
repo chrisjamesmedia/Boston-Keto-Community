@@ -66,10 +66,9 @@ textarea{resize:vertical}
 footer{max-width:1140px;margin:auto;padding:26px 40px;display:flex;justify-content:space-between;gap:16px;font-size:.88rem;color:var(--muted);flex-wrap:wrap}
 footer a{text-decoration:underline}
 .footer-links{display:flex;gap:16px;flex-wrap:wrap}
-.eyebrow{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:#8eb3b4;margin-bottom:14px}
 .page-hero{background:var(--deep);color:var(--cream)}
 .page-hero{max-width:none;padding:54px 40px 48px}
-.page-hero h1,.page-hero .intro,.page-hero .eyebrow{max-width:1140px;margin-left:auto;margin-right:auto}
+.page-hero h1,.page-hero .intro{max-width:1140px;margin-left:auto;margin-right:auto}
 .page-hero h1{color:var(--cream)}
 .pillars h2,.preview h2{margin-bottom:22px}
 .pillar-grid,.card-list{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}

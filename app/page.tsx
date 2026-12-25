@@ -12,7 +12,6 @@ export default function Home() {
       <section className="hero">
         <div className="hero-inner">
           <div className="hero-copy">
-            <p className="eyebrow">Greater Boston · Online</p>
             <h1>A local hub for keto and metabolic therapies</h1>
             <p className="intro">
               Boston Keto Community is the front door for people practicing ketogenic diets and metabolic therapies in Greater Boston and online. Find meals, events, a resource directory, and coaching.

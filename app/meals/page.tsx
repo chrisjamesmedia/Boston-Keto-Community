@@ -12,7 +12,6 @@ export default function MealsPage() {
   return (
     <main>
       <section className="page-hero">
-        <p className="eyebrow">Prepared keto meals</p>
         <h1>Keto meal providers</h1>
         <p className="intro">
           Start with the Boston Keto Community shared-chef collective, or look at other public Massachusetts meal providers. Listings are informational and are not endorsements.
