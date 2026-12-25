@@ -15,6 +15,12 @@ test("seeded events include the verified public listings", () => {
   assert.equal(communityEvents.filter((event) => event.host === "Accord").length, 3);
   assert.ok(communityEvents.some((event) => event.host === "MH²"));
   assert.ok(communityEvents.some((event) => event.host === "Boston Keto Community"));
+  assert.ok(titles.includes("Symposium for Metabolic Health — San Antonio 2027"));
+  assert.ok(titles.includes("Symposium for Metabolic Health — San Diego 2027"));
+  assert.ok(titles.includes("Mental Health and Metabolic Health 2027"));
+  assert.ok(communityEvents.find((event) => event.id === "lowcarbusa-san-antonio-2027")?.start);
+  assert.ok(communityEvents.find((event) => event.id === "lowcarbusa-san-diego-2027")?.start);
+  assert.equal(communityEvents.find((event) => event.id === "mclean-mental-metabolic-2027")?.start, undefined);
 });
 
 test("event format filter treats hybrid as both in-person and online", () => {
@@ -42,7 +48,7 @@ test("directory seeds only the requested public listings", () => {
 });
 
 test("homepage Boston photo is bundled locally", () => {
-  const photo = readFileSync(new URL("../public/images/boston-public-garden.jpg", import.meta.url));
+  const photo = readFileSync(new URL("../public/images/boston-skyline-dusk.jpg", import.meta.url));
   assert.ok(photo.length > 20_000);
   assert.equal(photo[0], 0xff);
   assert.equal(photo[1], 0xd8);

@@ -74,7 +74,7 @@ footer{max-width:1140px;margin:auto;padding:26px 40px;display:flex;justify-conte
 footer a{text-decoration:underline}
 .footer-links{display:flex;gap:16px;flex-wrap:wrap}
 .boston-banner{background:var(--deep);padding:0 0 18px}
-.boston-banner img{display:block;width:100%;height:min(52vw,460px);object-fit:cover;object-position:center 55%}
+.boston-banner img{display:block;width:100%;height:min(48vw,520px);object-fit:cover;object-position:center}
 .photo-credit,.footer-credit{max-width:1140px;margin:10px auto 0;padding:0 40px;font-size:.82rem;color:#d3e2e5}
 .photo-credit a,.footer-credit a{text-decoration:underline;text-underline-offset:3px}
 .footer-credit{padding:0;margin:0;color:var(--muted);flex-basis:100%}

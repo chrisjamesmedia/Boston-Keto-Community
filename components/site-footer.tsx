@@ -11,8 +11,8 @@ export function SiteFooter() {
       </span>
       <span className="footer-credit">
         Photo:{" "}
-        <a href="https://commons.wikimedia.org/wiki/File:Boston_Public_Garden_lagoon_and_Back_Bay_skyline,_Boston,_Massachusetts.jpg" target="_blank" rel="noreferrer">
-          Christian David / Wikimedia Commons (CC BY-SA 4.0)
+        <a href="https://commons.wikimedia.org/wiki/File:Boston_skyline_at_dusk_November_2024.jpg" target="_blank" rel="noreferrer">
+          4300streetcar / Wikimedia Commons (CC BY 4.0)
         </a>
       </span>
     </footer>

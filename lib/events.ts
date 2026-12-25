@@ -3,6 +3,8 @@ export const eventHosts = [
   "Accord",
   "MH²",
   "Boston Keto Community",
+  "LowCarbUSA",
+  "McLean Hospital",
 ] as const;
 
 export const eventFormats = ["In-person", "Online"] as const;
@@ -129,6 +131,45 @@ export const communityEvents: CommunityEvent[] = [
       "Optional local dinners and meetups for people practicing ketogenic diets and metabolic therapies. Express interest through the contact or apply flow; dates are shared as gatherings are planned.",
     href: "/#apply",
     hrefLabel: "Express interest",
+  },
+  {
+    id: "lowcarbusa-san-antonio-2027",
+    title: "Symposium for Metabolic Health — San Antonio 2027",
+    host: "LowCarbUSA",
+    format: "Hybrid",
+    whenLabel: "Friday, January 29 – Sunday, January 31, 2027",
+    location: "Online livestream and in-person in San Antonio",
+    summary:
+      "Covers ketogenic and metabolic therapies for mental health, neurological, and cardiometabolic conditions. Livestream access is available.",
+    href: "https://www.lowcarbusa.org/events/",
+    hrefLabel: "LowCarbUSA events",
+    start: "2027-01-29T00:00:00-05:00",
+    end: "2027-01-31T23:59:00-05:00",
+  },
+  {
+    id: "lowcarbusa-san-diego-2027",
+    title: "Symposium for Metabolic Health — San Diego 2027",
+    host: "LowCarbUSA",
+    format: "Hybrid",
+    whenLabel: "Thursday, August 12 – Sunday, August 15, 2027",
+    location: "Online livestream and in-person in San Diego",
+    summary: "Four-day metabolic health conference with livestream access.",
+    href: "https://www.lowcarbusa.org/san-diego-2027/",
+    hrefLabel: "San Diego 2027 symposium",
+    start: "2027-08-12T00:00:00-04:00",
+    end: "2027-08-15T23:59:00-04:00",
+  },
+  {
+    id: "mclean-mental-metabolic-2027",
+    title: "Mental Health and Metabolic Health 2027",
+    host: "McLean Hospital",
+    format: "Online",
+    whenLabel: "Fall 2027 · dates TBA",
+    location: "Live online",
+    summary:
+      "Harvard Medical School / McLean Hospital online conference from the Metabolic and Mental Health Program. Check the host page for dates when they are announced.",
+    href: "https://palmermetabolicresearch.mclean.harvard.edu/gr-lectures/",
+    hrefLabel: "McLean educational opportunities",
   },
 ];
 
