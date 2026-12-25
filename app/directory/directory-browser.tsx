@@ -12,7 +12,7 @@ export function DirectoryBrowser() {
 
   return (
     <>
-      <div className="filters" role="group" aria-label="Filter directory">
+      <div className="filters" role="group" aria-label="Filter resource directory">
         <label>
           Category
           <select value={category} onChange={(e) => setCategory(e.target.value as DirectoryCategory | "All")}>

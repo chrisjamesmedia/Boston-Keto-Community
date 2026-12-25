@@ -15,7 +15,7 @@ export default function Home() {
             <p className="eyebrow">Greater Boston · Online</p>
             <h1>A local hub for keto and metabolic therapies</h1>
             <p className="intro">
-              Boston Keto Community is the front door for people practicing ketogenic diets and metabolic therapies in Greater Boston and online. Find events, public resources, coaching, and a shared-chef meal-prep collective.
+              Boston Keto Community is the front door for people practicing ketogenic diets and metabolic therapies in Greater Boston and online. Find meals, events, a resource directory, and coaching.
             </p>
             <div className="hero-actions">
               <a className="button" href="/events">
@@ -30,7 +30,7 @@ export default function Home() {
             <dl>
               <div>
                 <dt>Community</dt>
-                <dd>Events, directory &amp; meals</dd>
+                <dd>Meals, events &amp; resource directory</dd>
               </div>
               <div>
                 <dt>Meal collective</dt>
@@ -53,6 +53,13 @@ export default function Home() {
         <h2>Three ways in</h2>
         <div className="pillar-grid">
           <article>
+            <h3>Meals</h3>
+            <p>The shared-chef Somerville collective, plus other public keto meal providers serving Massachusetts.</p>
+            <a className="secondary" href="/meals">
+              See meal options
+            </a>
+          </article>
+          <article>
             <h3>Events</h3>
             <p>A curated calendar of Boston and online keto and metabolic therapy gatherings, with links to each host’s public page.</p>
             <a className="secondary" href="/events">
@@ -60,64 +67,12 @@ export default function Home() {
             </a>
           </article>
           <article>
-            <h3>Directory</h3>
+            <h3>Resource Directory</h3>
             <p>Public clinicians, coaches, and community resources. Listings are informational and are not endorsements or medical advice.</p>
             <a className="secondary" href="/directory">
-              Open the directory
+              Open the resource directory
             </a>
           </article>
-          <article>
-            <h3>Meals</h3>
-            <p>The shared-chef Somerville collective, plus other public keto meal providers serving Massachusetts.</p>
-            <a className="secondary" href="/meals">
-              See meal options
-            </a>
-          </article>
-        </div>
-      </section>
-
-      <section className="section preview">
-        <div className="preview-head">
-          <h2>Upcoming events</h2>
-          <a className="secondary" href="/events">
-            Full calendar
-          </a>
-        </div>
-        <div className="card-list compact">
-          {events.map((event) => (
-            <article className="info-card" key={event.id}>
-              <div className="card-meta">
-                <span className="pill">{event.host}</span>
-                <span className="pill">{event.format === "Hybrid" ? "In-person / Online" : event.format}</span>
-              </div>
-              <h3>{event.title}</h3>
-              <p className="when">{event.whenLabel}</p>
-              <a className="secondary" href={event.href} {...(event.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
-                {event.hrefLabel}
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="section preview">
-        <div className="preview-head">
-          <h2>Provider &amp; coach directory</h2>
-          <a className="secondary" href="/directory">
-            View all listings
-          </a>
-        </div>
-        <div className="card-list compact">
-          {listings.map((listing) => (
-            <article className="info-card" key={listing.id}>
-              <div className="card-meta">
-                <span className="pill">{listing.category}</span>
-              </div>
-              <h3>{listing.name}</h3>
-              <p>{listing.location}</p>
-              <p>{listing.focus}</p>
-            </article>
-          ))}
         </div>
       </section>
 
@@ -169,6 +124,51 @@ export default function Home() {
             <h3>Butternut squash soup</h3>
             <p>Roasted squash, warming spices and cream or coconut milk. Portions and macros to be confirmed.</p>
           </article>
+        </div>
+      </section>
+
+      <section className="section preview">
+        <div className="preview-head">
+          <h2>Upcoming events</h2>
+          <a className="secondary" href="/events">
+            Full calendar
+          </a>
+        </div>
+        <div className="card-list compact">
+          {events.map((event) => (
+            <article className="info-card" key={event.id}>
+              <div className="card-meta">
+                <span className="pill">{event.host}</span>
+                <span className="pill">{event.format === "Hybrid" ? "In-person / Online" : event.format}</span>
+              </div>
+              <h3>{event.title}</h3>
+              <p className="when">{event.whenLabel}</p>
+              <a className="secondary" href={event.href} {...(event.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
+                {event.hrefLabel}
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section preview">
+        <div className="preview-head">
+          <h2>Resource Directory</h2>
+          <a className="secondary" href="/directory">
+            View all listings
+          </a>
+        </div>
+        <div className="card-list compact">
+          {listings.map((listing) => (
+            <article className="info-card" key={listing.id}>
+              <div className="card-meta">
+                <span className="pill">{listing.category}</span>
+              </div>
+              <h3>{listing.name}</h3>
+              <p>{listing.location}</p>
+              <p>{listing.focus}</p>
+            </article>
+          ))}
         </div>
       </section>
 

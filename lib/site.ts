@@ -5,7 +5,7 @@ export const organizerUrl = "https://chrisjames.co";
 
 export const navItems = [
   { href: "/", label: "Home" },
-  { href: "/events", label: "Events" },
-  { href: "/directory", label: "Directory" },
   { href: "/meals", label: "Meals" },
+  { href: "/events", label: "Events" },
+  { href: "/directory", label: "Resource Directory" },
 ] as const;

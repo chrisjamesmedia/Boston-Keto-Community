@@ -6,7 +6,7 @@ import "./globals.css";
 
 const title = "Boston Keto Community | Keto & Metabolic Therapies in Greater Boston";
 const description =
-  "A Greater Boston and online hub for keto and metabolic therapies: community events, a public provider directory, coaching, and a shared-chef meal-prep collective with weekly pickup in Somerville.";
+  "A Greater Boston and online hub for keto and metabolic therapies: a shared-chef meal-prep collective with weekly pickup in Somerville, community events, a public resource directory, and coaching.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

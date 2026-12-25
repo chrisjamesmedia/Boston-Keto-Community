@@ -4,9 +4,9 @@ export function SiteFooter() {
       <strong>Boston Keto Community</strong>
       <span>Organized by Chris James · Greater Boston</span>
       <span className="footer-links">
-        <a href="/events">Events</a>
-        <a href="/directory">Directory</a>
         <a href="/meals">Meals</a>
+        <a href="/events">Events</a>
+        <a href="/directory">Resource Directory</a>
         <a href="/#contact">Contact</a>
       </span>
     </footer>
