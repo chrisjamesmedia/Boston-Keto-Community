@@ -1,34 +1,213 @@
-"use client";
-import { useState, type FormEvent } from "react";
-export default function Home(){
- const [status,setStatus]=useState<"idle"|"loading"|"success"|"error">("idle");
- const [error,setError]=useState("");
- const [contactStatus,setContactStatus]=useState<"idle"|"loading"|"success"|"error">("idle");
- const [contactError,setContactError]=useState("");
- async function contact(e:FormEvent<HTMLFormElement>){
-  e.preventDefault();setContactStatus("loading");setContactError("");
-  const fd=new FormData(e.currentTarget);
-  try { const r=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...Object.fromEntries(fd),consent:fd.get("consent")==="on"})});const j=await r.json(); if(!r.ok)throw Error(j.error||"Please try again.");setContactStatus("success"); }
-  catch(e){setContactError(e instanceof Error?e.message:"Please try again.");setContactStatus("error");}
- }
- async function submit(e:FormEvent<HTMLFormElement>){
-  e.preventDefault();setStatus("loading");setError("");
-  const fd=new FormData(e.currentTarget);
-  const values={...Object.fromEntries(fd),consent:fd.get("consent")==="on"};
-  try{const r=await fetch("/api/apply",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(values)});const j=await r.json();if(!r.ok)throw Error(j.error||"Please try again.");setStatus("success");}catch(e){setError(e instanceof Error?e.message:"Please try again.");setStatus("error");}
- }
- return <>
- <header className="nav"><a href="#" className="brand">Boston Keto Community</a><nav aria-label="Main navigation"><a href="#meals">Meals</a><a href="#community">Community</a><a href="#about">About</a><a href="#contact">Contact</a></nav><a className="button small" href="#apply">Apply to join</a></header>
- <main>
- <section className="hero"><div className="hero-inner"><div className="hero-copy"><h1>Ketogenic meal prep and community dinners for Greater Boston</h1><p className="intro">Professionally prepared ketogenic meals with healthy ingredients, a shared chef, and a local community for people practicing keto and metabolic therapies.</p><div className="hero-actions"><a className="button" href="#apply">Apply to join</a><a className="secondary" href="#contact">Contact Chris</a></div></div><aside className="weekly"><dl><div><dt>Target price</dt><dd>Under $20 / meal</dd></div><div><dt>Weekly pickup</dt><dd>Somerville, MA</dd></div><div><dt>Delivery</dt><dd>By arrangement</dd></div><div><dt>Community</dt><dd>Optional group dinners</dd></div></dl></aside></div></section>
- <section className="section how"><h2>One shared chef</h2><p>We pool our orders, buy ingredients in bulk and share the cost of chef time. Choose your portions from a rotating weekly menu, then pick up your prepared meals in Somerville. Individual requests can be discussed up front.</p></section>
- <section className="section menu" id="meals"><div><h2>Sample menu</h2><p>Whole ingredients, thoughtful recipes and a rotating selection of meals.</p><p className="small-note">These are recipe examples, not an orderable menu. We'll confirm portions, ingredients and costs before cooking.</p></div>
- <div className="menu-list"><article><h3>Pan-seared chicken</h3><p>Green beans, cauliflower purée and herbs.</p></article><article><h3>Brown butter sea bass</h3><p>Warm kale, goat cheese and pumpkin seeds.</p></article><article><h3>Rosemary ribeye</h3><p>Fennel and cabbage slaw with lemon dressing.</p></article><article><h3>Sage butter chicken</h3><p>Brussels sprouts and crisp bacon.</p></article><article><h3>Chicken with goat cheese</h3><p>Roasted cauliflower, pecans and maple-style vinaigrette.</p></article><article><h3>Butternut squash soup</h3><p>Roasted squash, warming spices and cream or coconut milk. Portions and macros to be confirmed.</p></article></div></section>
- <section className="community" id="community"><div className="community-inner"><h2>Community dinners &amp; coaching</h2><div><p>Get invitations to optional community dinners with other people practicing ketogenic diets and metabolic therapies. Share recipes, ideas and experiences, and get to know your neighbors.</p><p>Metabolic therapy health coaching is also available separately, for people looking for additional non-clinical support.</p></div></div></section>
- <section className="section membership"><h2>Lifetime membership</h2><div><p>Founding members make a one-time, sliding-scale contribution for lifetime membership in the community. We want the contribution to be accessible and will discuss the amount before you join.</p><p>Meals, optional coaching and any delivery charges are separate. Our meal pricing goal is under $20 per portion; costs will depend on the menu and shared expenses.</p></div></section>
- <section className="section founder" id="about"><h2>About Chris James</h2><div><p>After my own experience exploring metabolic therapy, I wanted to find a way to make the day-to-day work of ketogenic eating easier and more enjoyable. Cooking, shopping and planning can take a lot of energy, especially when life gets busy.</p><p>Boston Keto Community is my experiment in sharing resources and connecting with people who are on a similar path. I'd love for us to build something together that is sustainable, affordable and enjoyable.</p><p className="signature">Chris James<br/><a href="https://chrisjames.co">chrisjames.co</a></p></div></section>
- <section id="apply" className="apply"><div className="apply-copy"><h2>Apply to join</h2><p>We're starting with a small group in Greater Boston.</p><p>Tell us what you're looking for and we'll follow up about the menu, pickup in Somerville, and the sliding-scale membership contribution.</p></div><div className="form-card">{status==="success"?<div className="success" role="status"><h3>Application received</h3><p>Thanks for applying. We'll be in touch as the group takes shape.</p><button className="textlink" onClick={()=>setStatus("idle")}>Submit another application</button></div>:<form onSubmit={submit}><div className="fields"><label>Name<input name="name" required maxLength={120} autoComplete="name" placeholder="Full name"/></label><label>Email<input name="email" type="email" required maxLength={254} autoComplete="email" placeholder="you@example.com"/></label><label className="full">Where are you based?<input name="neighborhood" required maxLength={120} placeholder="Neighborhood or town"/></label><label>Meals per week<select name="meals" defaultValue="Not sure"><option>3–5</option><option>6–10</option><option>11–15</option><option>Not sure</option></select></label><label>Interested in community dinners?<select name="dinners" defaultValue="Maybe"><option>Yes</option><option>Maybe</option><option>No</option></select></label><label className="full">What are you interested in?<select name="interest"><option>Meals and community</option><option>Meals only</option><option>Community only</option><option>Chef or collaborator</option></select></label><label className="full">What are you hoping to get out of the collective?<textarea name="reason" required maxLength={1000} rows={3} placeholder="Tell us what would make this helpful for you."/></label><label className="full">Pickup or delivery preferences (optional)<input name="availability" maxLength={180} placeholder="Days, times, or delivery interest"/></label><label className="full">Does sharing actual meal costs work for you?<select name="costSharing" defaultValue="Yes"><option>Yes</option><option>I'd like to learn more</option></select></label></div><div className="trap" aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off"/></div><label className="consent"><input type="checkbox" name="consent" required/> I agree to be contacted about the collective. My application will be used by the organizer and will not be posted publicly.</label>{error&&<p className="error" role="alert">{error}</p>}<button className="button submit" type="submit" disabled={status==="loading"}>{status==="loading"?"Submitting…":"Apply to join"}</button><p className="small-note">Please do not include medical information.</p></form>}</div></section>
- <section id="contact" className="contact section"><div><h2>Contact Chris</h2><p>Have a question about the meals, membership, coaching or a potential collaboration? Get in touch.</p><a className="profile-link" href="https://chrisjames.co">Visit Chris's website</a></div><div className="contact-card">{contactStatus==="success"?<div role="status"><h3>Message received</h3><p>Thanks for getting in touch.</p><button className="textlink" onClick={()=>setContactStatus("idle")}>Send another message</button></div>:<form onSubmit={contact}><div className="fields"><label>Name<input name="name" required maxLength={120} autoComplete="name"/></label><label>Email<input name="email" required type="email" maxLength={254} autoComplete="email"/></label><label className="full">Message<textarea name="message" required maxLength={1500} rows={4}/></label></div><div className="trap" aria-hidden="true"><input name="website" tabIndex={-1} autoComplete="off"/></div><label className="consent"><input type="checkbox" name="consent" required/> I agree to be contacted about my message.</label>{contactError&&<p className="error" role="alert">{contactError}</p>}<button className="button submit" disabled={contactStatus==="loading"}>{contactStatus==="loading"?"Sending…":"Send message"}</button><p className="small-note">Please do not include medical information.</p></form>}</div></section>
- </main><footer><strong>Boston Keto Community</strong><span>Organized by Chris James · Greater Boston</span><a href="#contact">Contact</a></footer>
- </>;
+import { ApplyForm } from "@/components/apply-form";
+import { ContactForm } from "@/components/contact-form";
+import { directoryListings } from "@/lib/directory";
+import { upcomingPreviewEvents } from "@/lib/events";
+
+export default function Home() {
+  const events = upcomingPreviewEvents(3);
+  const listings = directoryListings.slice(0, 3);
+
+  return (
+    <main>
+      <section className="hero">
+        <div className="hero-inner">
+          <div className="hero-copy">
+            <h1>A local hub for keto and metabolic therapies</h1>
+            <p className="intro">
+              Boston Keto Community is the front door for people practicing ketogenic diets and metabolic therapies in Greater Boston and online. Find meals, events, a resource directory, and coaching.
+            </p>
+            <div className="hero-actions">
+              <a className="button" href="/meals">
+                Find meal partners
+              </a>
+              <a className="secondary" href="#email-list">
+                Join the email list
+              </a>
+            </div>
+          </div>
+          <aside className="weekly">
+            <dl>
+              <div>
+                <dt>Email list</dt>
+                <dd>Events, meals &amp; resources</dd>
+              </div>
+              <div>
+                <dt>Providers</dt>
+                <dd>Resource Directory</dd>
+              </div>
+              <div>
+                <dt>Coaching</dt>
+                <dd>Non-clinical support</dd>
+              </div>
+              <div>
+                <dt>Events</dt>
+                <dd>Boston and online</dd>
+              </div>
+              <div>
+                <dt>Meals</dt>
+                <dd>Local and regional partners</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <section className="boston-banner">
+        <img
+          src="/images/boston-common-fall.jpg"
+          alt="Boston Common in autumn with golden trees and fallen leaves"
+          width={1600}
+          height={1200}
+        />
+        <p className="photo-credit">
+          Boston Common in autumn. Photo:{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:Boston_Common_in_the_fall_04.jpg" target="_blank" rel="noreferrer">
+            Dariusz Jemielniak / Wikimedia Commons (CC BY-SA 4.0)
+          </a>
+        </p>
+      </section>
+
+      <section className="section pillars">
+        <h2>Three ways in</h2>
+        <div className="pillar-grid">
+          <article>
+            <h3>Meals</h3>
+            <p>Find ketogenic meals from local and regional partners, including Dad’s Keto Kitchen and upcoming Greater Boston meal partners.</p>
+            <a className="secondary" href="/meals">
+              See meal options
+            </a>
+          </article>
+          <article>
+            <h3>Events</h3>
+            <p>A curated calendar of Boston and online keto and metabolic therapy gatherings, with links to each host’s public page.</p>
+            <a className="secondary" href="/events">
+              Browse the calendar
+            </a>
+          </article>
+          <article>
+            <h3>Resource Directory</h3>
+            <p>Public clinicians, dietitians, coaches, meal providers, and community resources. Listings are informational and are not endorsements or medical advice.</p>
+            <a className="secondary" href="/directory">
+              Open the resource directory
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <section className="section how" id="meals">
+        <h2>Meals from partners</h2>
+        <div>
+          <p>
+            Get ketogenic meals from local and regional partners. Dad’s Keto Kitchen offers pickup and delivery in Central Massachusetts, and we are gathering upcoming Greater Boston meal partners.
+          </p>
+          <p>
+            <a className="secondary" href="/meals">
+              See meal partners
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <section className="section preview">
+        <div className="preview-head">
+          <h2>Upcoming events</h2>
+          <a className="secondary" href="/events">
+            Full calendar
+          </a>
+        </div>
+        <div className="card-list compact">
+          {events.map((event) => (
+            <article className="info-card" key={event.id}>
+              <div className="card-meta">
+                <span className="pill">{event.host}</span>
+                <span className="pill">{event.format === "Hybrid" ? "In-person / Online" : event.format}</span>
+              </div>
+              <h3>{event.title}</h3>
+              <p className="when">{event.whenLabel}</p>
+              <a className="secondary" href={event.href} {...(event.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
+                {event.hrefLabel}
+              </a>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="section preview">
+        <div className="preview-head">
+          <h2>Resource Directory</h2>
+          <a className="secondary" href="/directory">
+            View all listings
+          </a>
+        </div>
+        <div className="card-list compact">
+          {listings.map((listing) => (
+            <article className="info-card" key={listing.id}>
+              <div className="card-meta">
+                <span className="pill">{listing.category}</span>
+              </div>
+              <h3>{listing.name}</h3>
+              <p>{listing.location}</p>
+              <p>{listing.focus}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="community" id="community">
+        <div className="community-inner">
+          <h2>Community dinners &amp; coaching</h2>
+          <div>
+            <p>
+              Get invitations to optional community dinners with other people practicing ketogenic diets and metabolic therapies. Share recipes, ideas and experiences, and get to know your neighbors.
+            </p>
+            <p>Metabolic therapy health coaching is also available for people looking for additional non-clinical support. <a className="secondary" href="/directory">Find coaches in the resource directory</a>.</p>
+            <p>
+              Looking further ahead, we hope to host more regular community dinners and, over time, a shared community house where people can cook, eat, and gather. Those ideas are still a vision, not a current program.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section founder" id="about">
+        <h2>About Chris James</h2>
+        <div>
+          <p>
+            After my own experience exploring metabolic therapy, I wanted to find a way to make the day-to-day work of ketogenic eating easier and more enjoyable. Cooking, shopping and planning can take a lot of energy, especially when life gets busy.
+          </p>
+          <p>
+            Boston Keto Community is my experiment in sharing resources and connecting with people who are on a similar path. I would love for us to build something together that is sustainable and enjoyable.
+          </p>
+          <p className="signature">
+            Chris James
+            <br />
+            <a href="https://chrisjames.co">chrisjames.co</a>
+          </p>
+        </div>
+      </section>
+
+      <section id="apply" className="apply">
+        <div className="apply-copy">
+          <h2>Apply to join</h2>
+          <p>Boston Keto Community is a warm, grassroots place to connect with people practicing or exploring keto and metabolic therapies.</p>
+          <p>Tell us a little about yourself and how you would like to take part — events, peer support, meals, volunteering, or the longer-term community house vision. We will follow up as the community takes shape.</p>
+        </div>
+        <div className="form-card">
+          <ApplyForm />
+        </div>
+      </section>
+
+      <section id="contact" className="contact section">
+        <div>
+          <h2>Contact Chris</h2>
+          <p>Have a question about meals, coaching, events, the resource directory, or a potential collaboration? Get in touch.</p>
+          <a className="profile-link" href="https://chrisjames.co">
+            Visit Chris James’s website
+          </a>
+        </div>
+        <div className="contact-card">
+          <ContactForm />
+        </div>
+      </section>
+    </main>
+  );
 }
