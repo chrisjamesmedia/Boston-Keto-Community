@@ -17,31 +17,35 @@ export default function Home() {
               Boston Keto Community is the front door for people practicing ketogenic diets and metabolic therapies in Greater Boston and online. Find meals, events, a resource directory, and coaching.
             </p>
             <div className="hero-actions">
-              <a className="button" href="/events">
-                See upcoming events
+              <a className="button" href="/meals">
+                Find meal partners
               </a>
-              <a className="secondary" href="#apply">
-                Apply to join
+              <a className="secondary" href="#email-list">
+                Join the email list
               </a>
             </div>
           </div>
           <aside className="weekly">
             <dl>
               <div>
-                <dt>Community</dt>
-                <dd>Meals, events &amp; resource directory</dd>
+                <dt>Email list</dt>
+                <dd>Events, meals &amp; resources</dd>
               </div>
               <div>
-                <dt>Meal collective</dt>
-                <dd>Somerville pickup</dd>
+                <dt>Providers</dt>
+                <dd>Resource Directory</dd>
               </div>
               <div>
-                <dt>Target price</dt>
-                <dd>Under $20 / meal</dd>
+                <dt>Coaching</dt>
+                <dd>Non-clinical support</dd>
               </div>
               <div>
-                <dt>Membership</dt>
-                <dd>Sliding-scale founding</dd>
+                <dt>Events</dt>
+                <dd>Boston and online</dd>
+              </div>
+              <div>
+                <dt>Meals</dt>
+                <dd>Local and regional partners</dd>
               </div>
             </dl>
           </aside>
@@ -68,7 +72,7 @@ export default function Home() {
         <div className="pillar-grid">
           <article>
             <h3>Meals</h3>
-            <p>The shared-chef Somerville collective, plus other public keto meal providers serving Massachusetts.</p>
+            <p>Find ketogenic meals from local and regional partners, including Dad’s Keto Kitchen and upcoming Greater Boston meal partners.</p>
             <a className="secondary" href="/meals">
               See meal options
             </a>
@@ -91,53 +95,16 @@ export default function Home() {
       </section>
 
       <section className="section how" id="meals">
-        <h2>Shared-chef meal collective</h2>
+        <h2>Meals from partners</h2>
         <div>
           <p>
-            We pool our orders, buy ingredients in bulk and share the cost of chef time. Choose your portions from a rotating weekly menu, then pick up your prepared meals in Somerville. Individual requests can be discussed up front.
-          </p>
-          <p>
-            This remains a core pillar of Boston Keto Community: professionally prepared ketogenic meals with healthy ingredients, a shared chef, and a local group for people practicing keto and metabolic therapies.
+            Get ketogenic meals from local and regional partners. Dad’s Keto Kitchen offers pickup and delivery in Central Massachusetts, and we are gathering upcoming Greater Boston meal partners.
           </p>
           <p>
             <a className="secondary" href="/meals">
-              More about meals
+              See meal partners
             </a>
           </p>
-        </div>
-      </section>
-
-      <section className="section menu">
-        <div>
-          <h2>Sample menu</h2>
-          <p>Whole ingredients, thoughtful recipes and a rotating selection of meals.</p>
-          <p className="small-note">These are recipe examples, not an orderable menu. We will confirm portions, ingredients and costs before cooking.</p>
-        </div>
-        <div className="menu-list">
-          <article>
-            <h3>Pan-seared chicken</h3>
-            <p>Green beans, cauliflower purée and herbs.</p>
-          </article>
-          <article>
-            <h3>Brown butter sea bass</h3>
-            <p>Warm kale, goat cheese and pumpkin seeds.</p>
-          </article>
-          <article>
-            <h3>Rosemary ribeye</h3>
-            <p>Fennel and cabbage slaw with lemon dressing.</p>
-          </article>
-          <article>
-            <h3>Sage butter chicken</h3>
-            <p>Brussels sprouts and crisp bacon.</p>
-          </article>
-          <article>
-            <h3>Chicken with goat cheese</h3>
-            <p>Roasted cauliflower, pecans and maple-style vinaigrette.</p>
-          </article>
-          <article>
-            <h3>Butternut squash soup</h3>
-            <p>Roasted squash, warming spices and cream or coconut milk. Portions and macros to be confirmed.</p>
-          </article>
         </div>
       </section>
 
@@ -193,21 +160,11 @@ export default function Home() {
             <p>
               Get invitations to optional community dinners with other people practicing ketogenic diets and metabolic therapies. Share recipes, ideas and experiences, and get to know your neighbors.
             </p>
-            <p>Metabolic therapy health coaching is also available separately, for people looking for additional non-clinical support.</p>
+            <p>Metabolic therapy health coaching is also available for people looking for additional non-clinical support. <a className="secondary" href="/directory">Find coaches in the resource directory</a>.</p>
             <p>
               Looking further ahead, we hope to host more regular community dinners and, over time, a shared community house where people can cook, eat, and gather. Those ideas are still a vision, not a current program.
             </p>
           </div>
-        </div>
-      </section>
-
-      <section className="section membership">
-        <h2>Lifetime membership</h2>
-        <div>
-          <p>
-            Founding members make a one-time, sliding-scale contribution for lifetime membership in the community. We want the contribution to be accessible and will discuss the amount before you join.
-          </p>
-          <p>Meals, optional coaching and any delivery charges are separate. Our meal pricing goal is under $20 per portion; costs will depend on the menu and shared expenses.</p>
         </div>
       </section>
 
@@ -218,7 +175,7 @@ export default function Home() {
             After my own experience exploring metabolic therapy, I wanted to find a way to make the day-to-day work of ketogenic eating easier and more enjoyable. Cooking, shopping and planning can take a lot of energy, especially when life gets busy.
           </p>
           <p>
-            Boston Keto Community is my experiment in sharing resources and connecting with people who are on a similar path. I would love for us to build something together that is sustainable, affordable and enjoyable.
+            Boston Keto Community is my experiment in sharing resources and connecting with people who are on a similar path. I would love for us to build something together that is sustainable and enjoyable.
           </p>
           <p className="signature">
             Chris James
@@ -242,7 +199,7 @@ export default function Home() {
       <section id="contact" className="contact section">
         <div>
           <h2>Contact Chris</h2>
-          <p>Have a question about the meals, membership, coaching, events, or a potential collaboration? Get in touch.</p>
+          <p>Have a question about meals, coaching, events, the resource directory, or a potential collaboration? Get in touch.</p>
           <a className="profile-link" href="https://chrisjames.co">
             Visit Chris James’s website
           </a>

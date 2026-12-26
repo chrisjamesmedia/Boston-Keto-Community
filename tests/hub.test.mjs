@@ -106,13 +106,28 @@ test("event and directory submissions validate cleanly", () => {
 test("community apply maps onto existing application columns", () => {
   const mapped = mapCommunityApply({
     role: "Chef / meal provider",
-    participation: ["Somerville shared-chef meal collective", "Community events and dinners"],
+    participation: ["Ketogenic meals from local partners", "Community events and dinners"],
     reason: "I cook and would like to help.",
   });
   assert.equal(mapped.interest, "Chef or collaborator");
   assert.equal(mapped.dinners, "Yes");
   assert.equal(mapped.meals, "Not sure");
   assert.match(mapped.reason, /Participation:/);
+});
+
+test("public pages omit pricing and sliding-scale copy", () => {
+  const files = [
+    "../app/page.tsx",
+    "../app/meals/page.tsx",
+    "../app/layout.tsx",
+    "../components/apply-form.tsx",
+    "../components/newsletter-signup.tsx",
+    "../lib/apply.ts",
+  ];
+  for (const file of files) {
+    const text = readFileSync(new URL(file, import.meta.url), "utf8");
+    assert.doesNotMatch(text, /sliding-scale|Under \$20|meal pricing|lifetime membership|founding member/i);
+  }
 });
 
 test("sitemap lists the new hub routes", () => {

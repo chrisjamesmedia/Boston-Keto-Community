@@ -106,7 +106,7 @@ footer a{text-decoration:underline}
   .hero-inner{padding:42px 22px;grid-template-columns:1fr;gap:26px}
   .weekly{padding:5px 18px;display:block}
   .weekly dl{display:grid;grid-template-columns:1fr 1fr;gap:0 17px}
-  .weekly dl>div:nth-child(3){border-bottom:0}
+  .weekly dl>div:nth-child(5){border-bottom:0}
   .weekly dd{font-size:1.06rem}
   .section,.page-hero{padding:30px 22px}
   .boston-banner img{height:min(62vw,320px)}

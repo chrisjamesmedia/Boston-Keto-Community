@@ -37,7 +37,7 @@ export function NewsletterSignup() {
         <div>
           <h2>Join the email list</h2>
           <p>
-            Get notes on upcoming Boston and online events, community dinners, meal-collective openings, and new local resources.
+            Get notes on upcoming Boston and online events, community dinners, meal partners, and new local resources.
           </p>
         </div>
         <div className="form-card">

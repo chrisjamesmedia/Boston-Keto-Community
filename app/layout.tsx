@@ -7,7 +7,7 @@ import "./globals.css";
 
 const title = "Boston Keto Community | Keto & Metabolic Therapies in Greater Boston";
 const description =
-  "A Greater Boston and online hub for keto and metabolic therapies: a shared-chef meal-prep collective with weekly pickup in Somerville, community events, a public resource directory, and coaching.";
+  "A Greater Boston and online hub for keto and metabolic therapies: meal partners, community events, a public resource directory, coaching, and an email list for local updates.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -37,15 +37,15 @@ const structuredData = {
     {
       "@type": "Service",
       "@id": siteUrl + "/#meal-prep",
-      name: "Shared chef ketogenic meal prep",
-      serviceType: "Ketogenic meal preparation and community dinners",
+      name: "Ketogenic meal partners",
+      serviceType: "Ketogenic meal providers and community dinners",
       provider: { "@id": siteUrl + "/#organization" },
       areaServed: [
-        { "@type": "City", name: "Somerville, Massachusetts" },
         { "@type": "AdministrativeArea", name: "Greater Boston, Massachusetts" },
+        { "@type": "AdministrativeArea", name: "Massachusetts" },
       ],
       url: siteUrl + "/meals",
-      description: "A founding-member collective for chef-prepared ketogenic meals, weekly pickup in Somerville, delivery by arrangement and optional community dinners.",
+      description: "A guide to ketogenic meal partners serving Greater Boston and Massachusetts, plus optional community dinners.",
     },
     {
       "@type": "WebSite",

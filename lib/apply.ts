@@ -9,7 +9,7 @@ export const applyRoles = [
 export const applyParticipation = [
   "Community events and dinners",
   "Peer and family support",
-  "Somerville shared-chef meal collective",
+  "Ketogenic meals from local partners",
   "Volunteering / helping organize",
   "Future community house interest",
 ] as const;
@@ -22,7 +22,7 @@ export function mapCommunityApply(input: {
   participation: ApplyParticipation[];
   reason: string;
 }) {
-  const wantsMeals = input.participation.includes("Somerville shared-chef meal collective");
+  const wantsMeals = input.participation.includes("Ketogenic meals from local partners");
   const wantsDinners = input.participation.includes("Community events and dinners");
   let interest: "Meals and community" | "Meals only" | "Community only" | "Chef or collaborator" = "Community only";
   if (input.role === "Chef / meal provider") interest = "Chef or collaborator";
