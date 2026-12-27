@@ -26,7 +26,6 @@ export function ApplyForm() {
       role: fd.get("role"),
       participation,
       reason: fd.get("reason"),
-      consent: fd.get("consent") === "on",
       joinEmailList: fd.get("joinEmailList") === "on",
       website: fd.get("website"),
     };
@@ -99,9 +98,6 @@ export function ApplyForm() {
       <div className="trap" aria-hidden="true">
         <input name="website" tabIndex={-1} autoComplete="off" />
       </div>
-      <label className="consent">
-        <input type="checkbox" name="consent" required /> I agree to be contacted about Boston Keto Community. My response will be used by the organizer and will not be posted publicly.
-      </label>
       <label className="consent">
         <input type="checkbox" name="joinEmailList" /> Also join the Boston Keto Community email list
       </label>

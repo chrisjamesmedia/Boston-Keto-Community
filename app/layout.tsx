@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { NewsletterSignup } from "@/components/newsletter-signup";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { siteName, siteUrl } from "@/lib/site";
@@ -7,7 +6,7 @@ import "./globals.css";
 
 const title = "Boston Keto Community | Keto & Metabolic Therapies in Greater Boston";
 const description =
-  "A Greater Boston and online hub for keto and metabolic therapies: meal partners, community events, a public resource directory, coaching, and an email list for local updates.";
+  "A Greater Boston and online hub for keto and metabolic therapies: meal partners, community events, a public resource directory, and an email list for local updates.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -66,7 +65,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <SiteHeader />
         {children}
-        <NewsletterSignup />
         <SiteFooter />
       </body>
     </html>

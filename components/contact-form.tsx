@@ -15,7 +15,7 @@ export function ContactForm() {
       const r = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...Object.fromEntries(fd), consent: fd.get("consent") === "on" }),
+        body: JSON.stringify(Object.fromEntries(fd)),
       });
       const j = (await r.json()) as { error?: string };
       if (!r.ok) throw Error(j.error || "Please try again.");
@@ -57,9 +57,6 @@ export function ContactForm() {
       <div className="trap" aria-hidden="true">
         <input name="website" tabIndex={-1} autoComplete="off" />
       </div>
-      <label className="consent">
-        <input type="checkbox" name="consent" required /> I agree to be contacted about my message.
-      </label>
       {contactError && (
         <p className="error" role="alert">
           {contactError}

@@ -84,15 +84,4 @@ export const directoryListings: DirectoryListing[] = [
     href: "https://www.dadsketo.com/",
     hrefLabel: "dadsketo.com",
   },
-  {
-    id: "bkc-coaching",
-    name: "Boston Keto Community Coaching",
-    role: "Metabolic therapy health coaching",
-    category: "Coaches",
-    location: "Greater Boston / Online",
-    focus:
-      "1:1 ketogenic and metabolic therapy coaching with Chris James for Greater Boston and online.",
-    href: "/coaching",
-    hrefLabel: "Request a coaching intro call",
-  },
 ];

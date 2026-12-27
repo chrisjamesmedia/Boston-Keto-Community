@@ -15,15 +15,12 @@ export default function Home() {
           <div className="hero-copy">
             <h1>A local hub for keto and metabolic therapies</h1>
             <p className="intro">
-              Boston Keto Community is the front door for people practicing ketogenic diets and metabolic therapies in Greater Boston and online. Find meals, events, a resource directory, and coaching.
+              Boston Keto Community is the front door for people practicing ketogenic diets and metabolic therapies in Greater Boston and online. Find meals, events, and a public resource directory.
             </p>
             <HeroEmailSignup />
             <div className="hero-actions">
               <a className="secondary" href="/meals">
                 Find meals and dining
-              </a>
-              <a className="secondary" href="/coaching">
-                Work 1:1 with Chris
               </a>
             </div>
           </div>
@@ -41,7 +38,7 @@ export default function Home() {
       </section>
 
       <section className="section pillars">
-        <h2>Three ways in</h2>
+        <h2>Ketogenic &amp; metabolic therapies with enjoyment and ease</h2>
         <div className="pillar-grid">
           <article>
             <h3>Meals</h3>
@@ -64,20 +61,6 @@ export default function Home() {
               Open the resource directory
             </a>
           </article>
-        </div>
-      </section>
-
-      <section className="section how" id="coaching">
-        <h2>1:1 coaching with Chris</h2>
-        <div>
-          <p>
-            Chris James offers 1:1 ketogenic and metabolic therapy coaching for Greater Boston and online, covering practical day-to-day implementation, meal planning, habit building, and accountability.
-          </p>
-          <p>
-            <a className="secondary" href="/coaching">
-              Request a coaching intro call
-            </a>
-          </p>
         </div>
       </section>
 
@@ -144,10 +127,10 @@ export default function Home() {
         <h2>About Chris James</h2>
         <div>
           <p>
-            After my own experience exploring metabolic therapy, I wanted to find a way to make the day-to-day work of ketogenic eating easier and more enjoyable. Cooking, shopping and planning can take a lot of energy, especially when life gets busy.
+            A ketogenic diet made a huge difference in my own life—helping my migraines, energy, focus, and mental health. Sticking with it day to day is a lot easier when you have good food close by and people who get it.
           </p>
           <p>
-            Boston Keto Community is my experiment in sharing resources and connecting with people who are on a similar path. I would love for us to build something together that is sustainable and enjoyable.
+            I started Boston Keto Community to connect people around Greater Boston with good keto meals, community dinners, local events, and helpful resources—and to build something welcoming and sustainable together.
           </p>
           <p className="signature">
             Chris James
@@ -173,11 +156,6 @@ export default function Home() {
           <p>
             Looking further ahead, we hope to host more regular community dinners and, over time, a shared community house where people can cook, eat, and gather. Tell us a little about yourself and how you would like to take part — dinners, events, peer support, meals, or volunteering — and we will follow up as the community takes shape.
           </p>
-          <p>
-            <a className="secondary" href="/coaching">
-              See 1:1 coaching with Chris
-            </a>
-          </p>
           <img
             className="apply-photo"
             src="/images/community-dinner.svg"
@@ -194,7 +172,7 @@ export default function Home() {
       <section id="contact" className="contact section">
         <div>
           <h2>Contact Chris</h2>
-          <p>Have a question about meals, coaching, events, the resource directory, or a potential collaboration? Get in touch.</p>
+          <p>Have a question about meals, events, the resource directory, or a potential collaboration? Get in touch.</p>
           <a className="profile-link" href="https://chrisjames.co">
             Visit Chris James’s website
           </a>

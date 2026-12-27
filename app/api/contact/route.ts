@@ -5,7 +5,7 @@ const schema = z.object({
   name: z.string().trim().min(1).max(120),
   email: z.string().trim().email().max(254),
   message: z.string().trim().min(1).max(1500),
-  consent: z.literal(true),
+  consent: z.boolean().optional(),
   website: z.string().max(0).optional(),
 });
 

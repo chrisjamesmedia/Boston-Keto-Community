@@ -13,7 +13,7 @@ const legacySchema = z.object({
   meals: z.enum(["3–5", "6–10", "11–15", "Not sure"]),
   dinners: z.enum(["Yes", "Maybe", "No"]),
   interest: z.enum(["Meals and community", "Meals only", "Community only", "Chef or collaborator"]),
-  consent: z.literal(true),
+  consent: z.boolean().optional(),
   reason: z.string().trim().min(1).max(1000),
   availability: z.string().trim().max(180).optional(),
   costSharing: z.enum(["Yes", "I'd like to learn more"]),
@@ -28,7 +28,7 @@ const communitySchema = z.object({
   role: z.enum(applyRoles),
   participation: z.array(z.enum(applyParticipation)).min(1),
   reason: z.string().trim().min(1).max(800),
-  consent: z.literal(true),
+  consent: z.boolean().optional(),
   joinEmailList,
   website: z.string().max(0).optional(),
 });
