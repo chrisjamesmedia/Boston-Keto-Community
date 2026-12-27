@@ -91,8 +91,8 @@ export const directoryListings: DirectoryListing[] = [
     category: "Coaches",
     location: "Greater Boston / Online",
     focus:
-      "Optional non-clinical coaching connected to the Boston Keto Community. Reach out through the existing contact flow.",
-    href: "/#contact",
-    hrefLabel: "Contact Chris",
+      "1:1 non-clinical ketogenic and metabolic therapy coaching with Chris James for Greater Boston and online. Educational and lifestyle support that pairs alongside a person’s own clinician.",
+    href: "/coaching",
+    hrefLabel: "Request a coaching intro call",
   },
 ];

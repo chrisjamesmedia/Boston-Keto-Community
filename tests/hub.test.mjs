@@ -123,6 +123,8 @@ test("public pages omit pricing and sliding-scale copy", () => {
     "../components/apply-form.tsx",
     "../components/newsletter-signup.tsx",
     "../lib/apply.ts",
+    "../app/coaching/page.tsx",
+    "../components/coaching-form.tsx",
   ];
   for (const file of files) {
     const text = readFileSync(new URL(file, import.meta.url), "utf8");
@@ -130,9 +132,16 @@ test("public pages omit pricing and sliding-scale copy", () => {
   }
 });
 
+test("coaching is linked from navigation and the directory", () => {
+  const site = readFileSync(new URL("../lib/site.ts", import.meta.url), "utf8");
+  const directory = readFileSync(new URL("../lib/directory.ts", import.meta.url), "utf8");
+  assert.match(site, /href: "\/coaching"/);
+  assert.match(directory, /href: "\/coaching"/);
+});
+
 test("sitemap lists the new hub routes", () => {
   const sitemap = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
-  for (const path of ["/", "/events", "/directory", "/meals"]) {
+  for (const path of ["/", "/events", "/directory", "/meals", "/coaching"]) {
     assert.match(sitemap, new RegExp(`boston-keto-community\\.cjd15\\.chatgpt\\.site${path === "/" ? "/" : path}`));
   }
 });

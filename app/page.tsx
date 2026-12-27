@@ -20,8 +20,8 @@ export default function Home() {
               <a className="button" href="/meals">
                 Find meal partners
               </a>
-              <a className="secondary" href="#email-list">
-                Join the email list
+              <a className="secondary" href="/coaching">
+                Work 1:1 with Chris
               </a>
             </div>
           </div>
@@ -94,6 +94,20 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section how" id="coaching">
+        <h2>1:1 coaching with Chris</h2>
+        <div>
+          <p>
+            Chris James offers non-clinical ketogenic and metabolic therapy coaching for Greater Boston and online. Coaching covers practical day-to-day implementation, meal planning, habit building, and accountability, and pairs alongside your own clinician.
+          </p>
+          <p>
+            <a className="secondary" href="/coaching">
+              Request a coaching intro call
+            </a>
+          </p>
+        </div>
+      </section>
+
       <section className="section how" id="meals">
         <h2>Meals from partners</h2>
         <div>
@@ -160,7 +174,7 @@ export default function Home() {
             <p>
               Get invitations to optional community dinners with other people practicing ketogenic diets and metabolic therapies. Share recipes, ideas and experiences, and get to know your neighbors.
             </p>
-            <p>Metabolic therapy health coaching is also available for people looking for additional non-clinical support. <a className="secondary" href="/directory">Find coaches in the resource directory</a>.</p>
+            <p>Chris also offers 1:1 non-clinical coaching for people who want extra day-to-day support. <a className="secondary" href="/coaching">See coaching with Chris</a>.</p>
             <p>
               Looking further ahead, we hope to host more regular community dinners and, over time, a shared community house where people can cook, eat, and gather. Those ideas are still a vision, not a current program.
             </p>
