@@ -76,7 +76,7 @@ export function CoachingForm() {
         <input name="website" tabIndex={-1} autoComplete="off" />
       </div>
       <label className="consent">
-        <input type="checkbox" name="consent" required /> I agree to be contacted about this coaching request. Please do not include medical information.
+        <input type="checkbox" name="consent" required /> I agree to be contacted about this coaching request.
       </label>
       <label className="consent">
         <input type="checkbox" name="joinEmailList" /> Also join the Boston Keto Community email list

@@ -68,7 +68,6 @@ export function ContactForm() {
       <button className="button submit" disabled={contactStatus === "loading"}>
         {contactStatus === "loading" ? "Sending…" : "Send message"}
       </button>
-      <p className="small-note">Please do not include medical information.</p>
     </form>
   );
 }

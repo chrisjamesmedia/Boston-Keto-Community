@@ -4,7 +4,7 @@ import { CoachingForm } from "@/components/coaching-form";
 export const metadata: Metadata = {
   title: "Coaching | Boston Keto Community",
   description:
-    "1:1 non-clinical ketogenic and metabolic therapy coaching with Chris James in Greater Boston and online. Educational and lifestyle support, not medical advice.",
+    "1:1 ketogenic and metabolic therapy coaching with Chris James in Greater Boston and online.",
   alternates: { canonical: "/coaching" },
 };
 
@@ -28,15 +28,10 @@ export default function CoachingPage() {
           </p>
         </div>
       </section>
-      <section className="section">
-        <p className="disclaimer">
-          Coaching is educational and lifestyle support. It is not medical advice, diagnosis, or treatment, and it is not a substitute for care from your own clinician. Coaching can sit alongside the care you already receive from your healthcare team.
-        </p>
-      </section>
       <section className="section submit-block" id="request-coaching">
         <div>
           <h2>Request a coaching intro call</h2>
-          <p>Share a few details and Chris will follow up about a first conversation. Please do not include medical information.</p>
+          <p>Share a few details and Chris will follow up about a first conversation.</p>
         </div>
         <div className="form-card">
           <CoachingForm />

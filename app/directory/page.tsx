@@ -5,7 +5,7 @@ import { DirectoryBrowser } from "./directory-browser";
 export const metadata: Metadata = {
   title: "Resource Directory | Boston Keto Community",
   description:
-    "Informational resource directory of public keto and metabolic therapy clinicians, dietitians, coaches, meal providers, and community resources in Greater Boston and online. Listings are not endorsements or medical advice.",
+    "Resource directory of public keto and metabolic therapy clinicians, dietitians, coaches, meal providers, and community resources in Greater Boston and online.",
   alternates: { canonical: "/directory" },
 };
 
@@ -19,9 +19,6 @@ export default function DirectoryPage() {
         </p>
       </section>
       <section className="section">
-        <p className="disclaimer">
-          These listings are informational resources only. They are not endorsements, referrals, or medical advice. Confirm services, eligibility, and current details directly with each organization.
-        </p>
         <DirectoryBrowser />
       </section>
       <section className="section submit-block" id="suggest-listing">

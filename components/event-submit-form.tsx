@@ -86,7 +86,7 @@ export function EventSubmitForm() {
         <input name="website" tabIndex={-1} autoComplete="off" />
       </div>
       <label className="consent">
-        <input type="checkbox" name="consent" required /> I agree to be contacted about this submission. Please do not include medical information.
+        <input type="checkbox" name="consent" required /> I agree to be contacted about this submission.
       </label>
       {error && (
         <p className="error" role="alert">

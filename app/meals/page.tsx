@@ -5,7 +5,7 @@ import { featuredMealPartner, greaterBostonMealGuide } from "@/lib/meals";
 export const metadata: Metadata = {
   title: "Keto Meals & Dining | Boston Keto Community",
   description:
-    "A Greater Boston guide to keto meal prep, bakeries, butchers, and dining out, plus Dad’s Keto Kitchen in Worcester. Listings are informational and are not endorsements.",
+    "A Greater Boston guide to keto meal prep, bakeries, butchers, and dining out, plus Dad’s Keto Kitchen in Worcester.",
   alternates: { canonical: "/meals" },
 };
 
@@ -37,7 +37,7 @@ export default function MealsPage() {
       <section className="page-hero">
         <h1>Keto meals and dining around Boston</h1>
         <p className="intro">
-          A practical guide to meal prep, bakeries, butchers, and dining out. Listings are informational and are not endorsements.
+          A practical guide to meal prep, bakeries, butchers, and dining out around Greater Boston.
         </p>
       </section>
       <section className="section">

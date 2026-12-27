@@ -15,7 +15,7 @@ export default function EventsPage() {
       <section className="page-hero">
         <h1>Boston and online keto events</h1>
         <p className="intro">
-          A curated list of public keto and metabolic therapy gatherings. Each listing links to the host’s own page. Boston Keto Community does not claim official partnerships, and dates should be confirmed with the organizer.
+          A curated list of public keto and metabolic therapy gatherings around Greater Boston and online. Each listing links directly to the host’s page.
         </p>
       </section>
       <section className="section">

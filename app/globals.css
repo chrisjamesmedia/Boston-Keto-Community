@@ -110,7 +110,7 @@ footer a{text-decoration:underline}
 .card-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:8px}
 .filters{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:22px}
 .filters label{min-width:220px}
-.disclaimer,.empty-state{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:22px}
+.empty-state{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:22px}
 .form-heading{margin-bottom:14px}
 .submit-block{align-items:start}
 .how p+p,.membership p+p,.founder p+p{margin-top:14px}

@@ -233,3 +233,27 @@ test("CSV helpers escape values and recognize export types", () => {
   assert.equal(safeEqual("secret-token", "secret-token"), true);
   assert.equal(safeEqual("secret-token", "other-token"), false);
 });
+
+test("public pages and components omit unsolicited disclaimers", () => {
+  const files = [
+    "../app/page.tsx",
+    "../app/meals/page.tsx",
+    "../app/events/page.tsx",
+    "../app/directory/page.tsx",
+    "../app/coaching/page.tsx",
+    "../components/apply-form.tsx",
+    "../components/coaching-form.tsx",
+    "../components/contact-form.tsx",
+    "../components/directory-submit-form.tsx",
+    "../components/event-submit-form.tsx",
+    "../components/site-footer.tsx",
+    "../lib/directory.ts",
+  ];
+  for (const file of files) {
+    const text = readFileSync(new URL(file, import.meta.url), "utf8");
+    assert.doesNotMatch(
+      text,
+      /non-clinical|nonclinical|informational|medical advice|medical information|className="disclaimer"|not endorsements|not affiliated|not a clinician|official partnerships/i,
+    );
+  }
+});

@@ -65,7 +65,7 @@ export default function Home() {
           </article>
           <article>
             <h3>Resource Directory</h3>
-            <p>Public clinicians, dietitians, coaches, meal providers, and community resources. Listings are informational and are not endorsements or medical advice.</p>
+            <p>Public clinicians, dietitians, coaches, meal providers, and community resources around Greater Boston and online.</p>
             <a className="secondary" href="/directory">
               Open the resource directory
             </a>
@@ -77,7 +77,7 @@ export default function Home() {
         <h2>1:1 coaching with Chris</h2>
         <div>
           <p>
-            Chris James offers non-clinical ketogenic and metabolic therapy coaching for Greater Boston and online. Coaching covers practical day-to-day implementation, meal planning, habit building, and accountability, and pairs alongside your own clinician.
+            Chris James offers 1:1 ketogenic and metabolic therapy coaching for Greater Boston and online, covering practical day-to-day implementation, meal planning, habit building, and accountability.
           </p>
           <p>
             <a className="secondary" href="/coaching">
@@ -146,21 +146,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="community" id="community">
-        <div className="community-inner">
-          <h2>Community dinners &amp; coaching</h2>
-          <div>
-            <p>
-              Get invitations to optional community dinners with other people practicing ketogenic diets and metabolic therapies. Share recipes, ideas and experiences, and get to know your neighbors.
-            </p>
-            <p>Chris also offers 1:1 non-clinical coaching for people who want extra day-to-day support. <a className="secondary" href="/coaching">See coaching with Chris</a>.</p>
-            <p>
-              Looking further ahead, we hope to host more regular community dinners and, over time, a shared community house where people can cook, eat, and gather. Those ideas are still a vision, not a current program.
-            </p>
-          </div>
-        </div>
-      </section>
-
       <section className="section founder" id="about">
         <h2>About Chris James</h2>
         <div>
@@ -180,9 +165,18 @@ export default function Home() {
 
       <section id="apply" className="apply">
         <div className="apply-copy">
-          <h2>Apply to join</h2>
-          <p>Boston Keto Community is a warm, grassroots place to connect with people practicing or exploring keto and metabolic therapies.</p>
-          <p>Tell us a little about yourself and how you would like to take part — events, peer support, meals, volunteering, or the longer-term community house vision. We will follow up as the community takes shape.</p>
+          <h2>Community dinners &amp; apply to join</h2>
+          <p>
+            Boston Keto Community is a warm, grassroots place to connect with neighbors practicing or exploring ketogenic diets and metabolic therapies. Get invitations to optional community dinners to share recipes, ideas, and experiences.
+          </p>
+          <p>
+            Looking further ahead, we hope to host more regular community dinners and, over time, a shared community house where people can cook, eat, and gather. Tell us a little about yourself and how you would like to take part — dinners, events, peer support, meals, or volunteering — and we will follow up as the community takes shape.
+          </p>
+          <p>
+            <a className="secondary" href="/coaching">
+              See 1:1 coaching with Chris
+            </a>
+          </p>
         </div>
         <div className="form-card">
           <ApplyForm />

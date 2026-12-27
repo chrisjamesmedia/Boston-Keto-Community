@@ -93,7 +93,7 @@ export function ApplyForm() {
         </fieldset>
         <label className="full">
           What brings you here, or how would you like to get involved?
-          <textarea name="reason" required maxLength={800} rows={3} placeholder="A short note is enough. Please do not include medical information." />
+          <textarea name="reason" required maxLength={800} rows={3} placeholder="A short note is enough." />
         </label>
       </div>
       <div className="trap" aria-hidden="true">
@@ -113,7 +113,6 @@ export function ApplyForm() {
       <button className="button submit" type="submit" disabled={status === "loading"}>
         {status === "loading" ? "Submitting…" : "Apply to join"}
       </button>
-      <p className="small-note">Please do not include medical information.</p>
     </form>
   );
 }

@@ -98,7 +98,7 @@ export function DirectorySubmitForm({ kind, heading }: DirectorySubmitFormProps)
         <input name="website" tabIndex={-1} autoComplete="off" />
       </div>
       <label className="consent">
-        <input type="checkbox" name="consent" required /> I agree to be contacted about this suggestion. Listings are informational and are not endorsements.
+        <input type="checkbox" name="consent" required /> I agree to be contacted about this suggestion.
       </label>
       {error && (
         <p className="error" role="alert">
