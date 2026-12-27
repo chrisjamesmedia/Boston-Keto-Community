@@ -6,17 +6,12 @@ import { z } from "zod";
 
 const joinEmailList = z.boolean().optional();
 
-const legacySchema = z.object({
+const dinnerSchema = z.object({
   name: z.string().trim().min(1).max(120),
   email: z.string().trim().email().max(254).transform((v) => v.toLowerCase()),
   neighborhood: z.string().trim().min(1).max(120),
-  meals: z.enum(["3–5", "6–10", "11–15", "Not sure"]),
-  dinners: z.enum(["Yes", "Maybe", "No"]),
-  interest: z.enum(["Meals and community", "Meals only", "Community only", "Chef or collaborator"]),
+  note: z.string().trim().max(800).optional(),
   consent: z.literal(true),
-  reason: z.string().trim().min(1).max(1000),
-  availability: z.string().trim().max(180).optional(),
-  costSharing: z.enum(["Yes", "I'd like to learn more"]),
   joinEmailList,
   website: z.string().max(0).optional(),
 });
@@ -29,6 +24,21 @@ const communitySchema = z.object({
   participation: z.array(z.enum(applyParticipation)).min(1),
   reason: z.string().trim().min(1).max(800),
   consent: z.literal(true),
+  joinEmailList,
+  website: z.string().max(0).optional(),
+});
+
+const legacySchema = z.object({
+  name: z.string().trim().min(1).max(120),
+  email: z.string().trim().email().max(254).transform((v) => v.toLowerCase()),
+  neighborhood: z.string().trim().min(1).max(120),
+  meals: z.enum(["3–5", "6–10", "11–15", "Not sure"]),
+  dinners: z.enum(["Yes", "Maybe", "No"]),
+  interest: z.enum(["Meals and community", "Meals only", "Community only", "Chef or collaborator"]),
+  consent: z.literal(true),
+  reason: z.string().trim().min(1).max(1000),
+  availability: z.string().trim().max(180).optional(),
+  costSharing: z.enum(["Yes", "I'd like to learn more"]),
   joinEmailList,
   website: z.string().max(0).optional(),
 });
@@ -51,13 +61,19 @@ export async function POST(request: Request) {
     const raw = await request.text();
     if (raw.length > 5000) return Response.json({ error: "Request too large." }, { status: 413 });
     const payload = JSON.parse(raw);
+
     const community = communitySchema.safeParse(payload);
     if (community.success) {
+      const mapped = mapCommunityApply({
+        role: community.data.role,
+        participation: community.data.participation,
+        reason: community.data.reason,
+      });
       await insertApplication({
         name: community.data.name,
         email: community.data.email,
         neighborhood: community.data.neighborhood,
-        ...mapCommunityApply(community.data),
+        ...mapped,
       });
       await maybeJoinEmailList({
         join: community.data.joinEmailList,
@@ -81,35 +97,68 @@ export async function POST(request: Request) {
     }
 
     const legacy = legacySchema.safeParse(payload);
-    if (!legacy.success) {
+    if (legacy.success) {
+      await insertApplication({
+        name: legacy.data.name,
+        email: legacy.data.email,
+        neighborhood: legacy.data.neighborhood,
+        meals: legacy.data.meals,
+        dinners: legacy.data.dinners,
+        interest: legacy.data.interest,
+        reason: legacy.data.reason,
+        availability: legacy.data.availability || "",
+        costSharing: legacy.data.costSharing,
+      });
+      await maybeJoinEmailList({
+        join: legacy.data.joinEmailList,
+        email: legacy.data.email,
+        name: legacy.data.name,
+      });
+      await notifyOrganizer({
+        subject: "New Boston Keto Community application",
+        text: [
+          "Someone applied to join Boston Keto Community.",
+          `Name: ${legacy.data.name}`,
+          `Email: ${legacy.data.email}`,
+          `Location: ${legacy.data.neighborhood}`,
+          `Email list: ${legacy.data.joinEmailList ? "yes" : "no"}`,
+          `Note: ${clip(legacy.data.reason)}`,
+        ].join("\n"),
+      });
+      return Response.json({ ok: true });
+    }
+
+    const dinner = dinnerSchema.safeParse(payload);
+    if (!dinner.success) {
       return Response.json({ error: "Please check the required fields and try again." }, { status: 400 });
     }
 
+    const note = dinner.data.note || "Interested in Greater Boston keto community dinners.";
     await insertApplication({
-      name: legacy.data.name,
-      email: legacy.data.email,
-      neighborhood: legacy.data.neighborhood,
-      meals: legacy.data.meals,
-      dinners: legacy.data.dinners,
-      interest: legacy.data.interest,
-      reason: legacy.data.reason,
-      availability: legacy.data.availability || "",
-      costSharing: legacy.data.costSharing,
+      name: dinner.data.name,
+      email: dinner.data.email,
+      neighborhood: dinner.data.neighborhood,
+      meals: "Not sure",
+      dinners: "Yes",
+      interest: "Community only",
+      reason: note,
+      availability: "Community dinners",
+      costSharing: "I'd like to learn more",
     });
     await maybeJoinEmailList({
-      join: legacy.data.joinEmailList,
-      email: legacy.data.email,
-      name: legacy.data.name,
+      join: dinner.data.joinEmailList,
+      email: dinner.data.email,
+      name: dinner.data.name,
     });
     await notifyOrganizer({
-      subject: "New Boston Keto Community application",
+      subject: "New Boston Keto Community dinner signup",
       text: [
-        "Someone applied to join Boston Keto Community.",
-        `Name: ${legacy.data.name}`,
-        `Email: ${legacy.data.email}`,
-        `Location: ${legacy.data.neighborhood}`,
-        `Email list: ${legacy.data.joinEmailList ? "yes" : "no"}`,
-        `Note: ${clip(legacy.data.reason)}`,
+        "Someone signed up for Boston Keto Community dinners.",
+        `Name: ${dinner.data.name}`,
+        `Email: ${dinner.data.email}`,
+        `Location: ${dinner.data.neighborhood}`,
+        `Email list: ${dinner.data.joinEmailList ? "yes" : "no"}`,
+        `Note: ${clip(note)}`,
       ].join("\n"),
     });
     return Response.json({ ok: true });
