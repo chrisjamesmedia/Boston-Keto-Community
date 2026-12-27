@@ -1,5 +1,5 @@
-import { getDb } from "@/db";
-import { emailSubscribers } from "@/db/schema";
+import { consentTimestamp, upsertEmailSubscriber } from "@/lib/email-list";
+import { notifyOrganizer } from "@/lib/notify";
 import { z } from "zod";
 
 const schema = z.object({
@@ -15,13 +15,23 @@ export async function POST(request: Request) {
     if (raw.length > 2000) return Response.json({ error: "Request too large." }, { status: 413 });
     const parsed = schema.safeParse(JSON.parse(raw));
     if (!parsed.success) return Response.json({ error: "Please check the required fields and try again." }, { status: 400 });
-    await getDb()
-      .insert(emailSubscribers)
-      .values({
-        email: parsed.data.email,
-        firstName: parsed.data.firstName || "",
-      })
-      .onConflictDoNothing();
+
+    const firstName = parsed.data.firstName || "";
+    await upsertEmailSubscriber({
+      email: parsed.data.email,
+      firstName,
+      consentedAt: consentTimestamp(),
+    });
+
+    await notifyOrganizer({
+      subject: "New Boston Keto Community email list signup",
+      text: [
+        "Someone joined the Boston Keto Community email list.",
+        `Name: ${firstName || "(not given)"}`,
+        `Email: ${parsed.data.email}`,
+      ].join("\n"),
+    });
+
     return Response.json({ ok: true });
   } catch {
     return Response.json({ error: "We couldn't save your signup. Please try again shortly." }, { status: 500 });

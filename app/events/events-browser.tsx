@@ -6,6 +6,7 @@ import {
   eventFormats,
   eventHosts,
   eventMatchesFormat,
+  sortCommunityEvents,
   type EventFormat,
   type EventHost,
 } from "@/lib/events";
@@ -17,10 +18,12 @@ export function EventsBrowser() {
 
   const events = useMemo(
     () =>
-      communityEvents.filter((event) => {
-        const hostOk = host === "All" || event.host === host;
-        return hostOk && eventMatchesFormat(event, format);
-      }),
+      sortCommunityEvents(
+        communityEvents.filter((event) => {
+          const hostOk = host === "All" || event.host === host;
+          return hostOk && eventMatchesFormat(event, format);
+        }),
+      ),
     [host, format],
   );
 
@@ -52,11 +55,11 @@ export function EventsBrowser() {
         <div className="card-list">
           {events.map((event) => (
             <article className="info-card" key={event.id}>
+              <h2>{event.title}</h2>
               <div className="card-meta">
                 <span className="pill">{event.host}</span>
                 <span className="pill">{event.format === "Hybrid" ? "In-person / Online" : event.format}</span>
               </div>
-              <h2>{event.title}</h2>
               <p className="when">{event.whenLabel}</p>
               <p>{event.location}</p>
               <p>{event.summary}</p>

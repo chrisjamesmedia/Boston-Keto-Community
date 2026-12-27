@@ -11,22 +11,17 @@ export function CoachingForm() {
     setStatus("loading");
     setError("");
     const fd = new FormData(e.currentTarget);
-    const format = String(fd.get("format") || "");
-    const help = String(fd.get("help") || "").trim();
-    const message = [
-      "Coaching intro request",
-      `Location / format: ${format}`,
-      `Looking for help with: ${help}`,
-    ].join("\n");
     try {
-      const r = await fetch("/api/contact", {
+      const r = await fetch("/api/coaching", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: fd.get("name"),
           email: fd.get("email"),
-          message,
+          format: fd.get("format"),
+          help: fd.get("help"),
           consent: fd.get("consent") === "on",
+          joinEmailList: fd.get("joinEmailList") === "on",
           website: fd.get("website"),
         }),
       });
@@ -82,6 +77,9 @@ export function CoachingForm() {
       </div>
       <label className="consent">
         <input type="checkbox" name="consent" required /> I agree to be contacted about this coaching request. Please do not include medical information.
+      </label>
+      <label className="consent">
+        <input type="checkbox" name="joinEmailList" /> Also join the Boston Keto Community email list
       </label>
       {error && (
         <p className="error" role="alert">

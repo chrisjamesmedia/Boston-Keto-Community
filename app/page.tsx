@@ -17,8 +17,11 @@ export default function Home() {
               Boston Keto Community is the front door for people practicing ketogenic diets and metabolic therapies in Greater Boston and online. Find meals, events, a resource directory, and coaching.
             </p>
             <div className="hero-actions">
-              <a className="button" href="/meals">
-                Find meal partners
+              <a className="button" href="/#email-list">
+                Join the email list
+              </a>
+              <a className="secondary" href="/meals">
+                Find meals and dining
               </a>
               <a className="secondary" href="/coaching">
                 Work 1:1 with Chris
@@ -72,7 +75,7 @@ export default function Home() {
         <div className="pillar-grid">
           <article>
             <h3>Meals</h3>
-            <p>Find ketogenic meals from local and regional partners, including Dad’s Keto Kitchen and upcoming Greater Boston meal partners.</p>
+            <p>Find ketogenic meals, butchers, bakeries, and dining-out options around Boston, plus Dad’s Keto Kitchen in Worcester.</p>
             <a className="secondary" href="/meals">
               See meal options
             </a>
@@ -112,7 +115,7 @@ export default function Home() {
         <h2>Meals from partners</h2>
         <div>
           <p>
-            Get ketogenic meals from local and regional partners. Dad’s Keto Kitchen offers pickup and delivery in Central Massachusetts, and we are gathering upcoming Greater Boston meal partners.
+            Get ketogenic meals from local partners, or use the Greater Boston guide for meal prep, bakeries, butchers, and dining out. Dad’s Keto Kitchen still offers pickup and delivery in Central Massachusetts.
           </p>
           <p>
             <a className="secondary" href="/meals">
@@ -132,11 +135,11 @@ export default function Home() {
         <div className="card-list compact">
           {events.map((event) => (
             <article className="info-card" key={event.id}>
+              <h3>{event.title}</h3>
               <div className="card-meta">
                 <span className="pill">{event.host}</span>
                 <span className="pill">{event.format === "Hybrid" ? "In-person / Online" : event.format}</span>
               </div>
-              <h3>{event.title}</h3>
               <p className="when">{event.whenLabel}</p>
               <a className="secondary" href={event.href} {...(event.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}>
                 {event.hrefLabel}
@@ -156,10 +159,10 @@ export default function Home() {
         <div className="card-list compact">
           {listings.map((listing) => (
             <article className="info-card" key={listing.id}>
+              <h3>{listing.name}</h3>
               <div className="card-meta">
                 <span className="pill">{listing.category}</span>
               </div>
-              <h3>{listing.name}</h3>
               <p>{listing.location}</p>
               <p>{listing.focus}</p>
             </article>

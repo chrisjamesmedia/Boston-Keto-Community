@@ -28,6 +28,7 @@ export const contactMessages = sqliteTable("contact_messages",{
  name:text("name").notNull(),
  email:text("email").notNull(),
  message:text("message").notNull(),
+ kind:text("kind").notNull().default("contact"),
  createdAt:text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
 });
 export const eventSubmissions = sqliteTable("event_submissions", {
@@ -48,6 +49,7 @@ export const emailSubscribers = sqliteTable("email_subscribers", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   email: text("email").notNull().unique(),
   firstName: text("first_name").notNull().default(""),
+  consentedAt: text("consented_at").notNull().default(""),
   createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP`),
 });
 export const directorySubmissions = sqliteTable("directory_submissions", {

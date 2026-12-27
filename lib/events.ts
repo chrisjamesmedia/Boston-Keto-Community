@@ -36,7 +36,7 @@ export const communityEvents: CommunityEvent[] = [
     whenLabel: "Thursday, January 21, 2027 · 4:00–5:00 PM ET",
     location: "Online via Zoom",
     summary:
-      "A free public panel on common ketogenic roadblocks, hosted by Metabolic Collective. Confirm registration details on the host page.",
+      "January’s Watering Hole session: a free public panel on common ketogenic roadblocks, hosted by Metabolic Collective. Confirm registration details on the host page.",
     href: "https://metaboliccollective.org/groups-and-events/",
     hrefLabel: "Metabolic Collective events",
     start: "2027-01-21T16:00:00-05:00",
@@ -50,7 +50,7 @@ export const communityEvents: CommunityEvent[] = [
     whenLabel: "Recurring monthly · online",
     location: "Online",
     summary:
-      "Metabolic Collective’s free monthly virtual gathering, with a guest speaker and live Q&A. Check the host page for the next date.",
+      "Metabolic Collective’s free monthly virtual gathering, with a guest speaker and live Q&A. January 2027 is listed separately as the Keto Troubleshooting Panel. Check the host page for later dates.",
     href: "https://metaboliccollective.org/groups-and-events/",
     hrefLabel: "Metabolic Collective events",
   },
@@ -117,8 +117,8 @@ export const communityEvents: CommunityEvent[] = [
     location: "Wellesley, MA / online",
     summary:
       "MH² offers clinically supervised ketogenic services in Wellesley, including structured support that can be arranged in person or remotely. Confirm current program names, eligibility, and dates with MH².",
-    href: "https://mh2.health/",
-    hrefLabel: "MH² website",
+    href: "https://mh2.health/ketocollaborativegroup/",
+    hrefLabel: "MH² Keto Collaborative",
   },
   {
     id: "bkc-community-dinners",
@@ -141,8 +141,8 @@ export const communityEvents: CommunityEvent[] = [
     location: "Online livestream and in-person in San Antonio",
     summary:
       "Covers ketogenic and metabolic therapies for mental health, neurological, and cardiometabolic conditions. Livestream access is available.",
-    href: "https://www.lowcarbusa.org/events/",
-    hrefLabel: "LowCarbUSA events",
+    href: "https://www.lowcarbusa.org/san-antonio-2027/",
+    hrefLabel: "San Antonio 2027 symposium",
     start: "2027-01-29T00:00:00-05:00",
     end: "2027-01-31T23:59:00-05:00",
   },
@@ -154,8 +154,8 @@ export const communityEvents: CommunityEvent[] = [
     whenLabel: "Thursday, August 12 – Sunday, August 15, 2027",
     location: "Online livestream and in-person in San Diego",
     summary: "Four-day metabolic health conference with livestream access.",
-    href: "https://www.lowcarbusa.org/san-diego-2027/",
-    hrefLabel: "San Diego 2027 symposium",
+    href: "https://www.lowcarbusa.org/san-diego-2027-registration/",
+    hrefLabel: "San Diego 2027 registration",
     start: "2027-08-12T00:00:00-04:00",
     end: "2027-08-15T23:59:00-04:00",
   },
@@ -173,10 +173,17 @@ export const communityEvents: CommunityEvent[] = [
   },
 ];
 
+export function sortCommunityEvents(events: CommunityEvent[] = communityEvents) {
+  const dated = events
+    .filter((event) => event.start)
+    .slice()
+    .sort((a, b) => Date.parse(a.start || "") - Date.parse(b.start || ""));
+  const rest = events.filter((event) => !event.start);
+  return [...dated, ...rest];
+}
+
 export function upcomingPreviewEvents(limit = 3) {
-  const dated = communityEvents.filter((event) => event.start);
-  const rest = communityEvents.filter((event) => !event.start);
-  return [...dated, ...rest].slice(0, limit);
+  return sortCommunityEvents().slice(0, limit);
 }
 
 export function eventMatchesFormat(event: CommunityEvent, format: EventFormat | "All") {

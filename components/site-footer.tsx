@@ -8,6 +8,7 @@ export function SiteFooter() {
         <a href="/events">Events</a>
         <a href="/directory">Resource Directory</a>
         <a href="/coaching">Coaching</a>
+        <a href="/#email-list">Email list</a>
         <a href="/#contact">Contact</a>
       </span>
       <span className="footer-credit">

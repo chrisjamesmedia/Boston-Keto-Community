@@ -1,50 +1,62 @@
 import type { Metadata } from "next";
 import { DirectorySubmitForm } from "@/components/directory-submit-form";
+import { featuredMealPartner, greaterBostonMealGuide } from "@/lib/meals";
 
 export const metadata: Metadata = {
-  title: "Keto Meal Providers | Boston Keto Community",
+  title: "Keto Meals & Dining | Boston Keto Community",
   description:
-    "Find ketogenic meals from local and regional partners, including Dad’s Keto Kitchen in Worcester, plus upcoming Greater Boston meal partners.",
+    "A Greater Boston guide to keto meal prep, bakeries, butchers, and dining out, plus Dad’s Keto Kitchen in Worcester. Listings are informational and are not endorsements.",
   alternates: { canonical: "/meals" },
 };
+
+function MealCard({
+  listing,
+  featured = false,
+}: {
+  listing: typeof featuredMealPartner;
+  featured?: boolean;
+}) {
+  return (
+    <article className={featured ? "info-card featured-card" : "info-card"}>
+      <h2>{listing.name}</h2>
+      <div className="card-meta">
+        <span className="pill">{listing.category}</span>
+        <span className="pill">{listing.location}</span>
+      </div>
+      <p>{listing.summary}</p>
+      <a className="secondary" href={listing.href} target="_blank" rel="noreferrer">
+        {listing.hrefLabel}
+      </a>
+    </article>
+  );
+}
 
 export default function MealsPage() {
   return (
     <main>
       <section className="page-hero">
-        <h1>Keto meal providers</h1>
+        <h1>Keto meals and dining around Boston</h1>
         <p className="intro">
-          Discover ketogenic meals from local and regional partners. Listings are informational and are not endorsements.
+          A practical guide to meal prep, bakeries, butchers, and dining out. Listings are informational and are not endorsements.
         </p>
       </section>
       <section className="section">
-        <div className="card-list">
-          <article className="info-card">
-            <div className="card-meta">
-              <span className="pill">Dad’s Keto Kitchen</span>
-              <span className="pill">Worcester, MA</span>
-            </div>
-            <h2>Dad’s Keto Kitchen</h2>
-            <p>
-              119 Shrewsbury St, Worcester, MA. Keto meal prep, bakery, and therapeutic-ratio meals, with Thursday–Saturday pickup and delivery across Central Massachusetts towns. Dad’s is not delivering to Boston yet.
-            </p>
-            <a className="secondary" href="https://www.dadsketo.com/" target="_blank" rel="noreferrer">
-              dadsketo.com
-            </a>
-          </article>
-          <article className="info-card">
-            <div className="card-meta">
-              <span className="pill">Greater Boston</span>
-              <span className="pill">Coming soon</span>
-            </div>
-            <h2>Upcoming Greater Boston meal partners</h2>
-            <p>
-              We are gathering local and regional partners who can help people get ketogenic meals closer to Boston. If you cook, deliver, or know a partner we should list, send a suggestion below.
-            </p>
-            <a className="secondary" href="#suggest-meal">
-              Suggest a meal partner
-            </a>
-          </article>
+        <div className="preview-head">
+          <h2>Featured partner</h2>
+        </div>
+        <MealCard listing={featuredMealPartner} featured />
+      </section>
+      <section className="section">
+        <div className="preview-head">
+          <h2>Greater Boston dining and meal prep</h2>
+        </div>
+        <p className="section-lead">
+          Eight open spots that can make keto eating easier around Boston, from weekly meal prep to a butcher counter or a night out.
+        </p>
+        <div className="card-list meals-guide">
+          {greaterBostonMealGuide.map((listing) => (
+            <MealCard listing={listing} key={listing.id} />
+          ))}
         </div>
       </section>
       <section className="section submit-block" id="suggest-meal">

@@ -29,11 +29,11 @@ export function DirectoryBrowser() {
         <div className="card-list">
           {listings.map((listing) => (
             <article className="info-card" key={listing.id}>
+              <h2>{listing.name}</h2>
               <div className="card-meta">
                 <span className="pill">{listing.category}</span>
                 <span className="pill">{listing.location}</span>
               </div>
-              <h2>{listing.name}</h2>
               <p className="when">{listing.role}</p>
               <p>{listing.focus}</p>
               <a

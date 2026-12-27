@@ -36,6 +36,9 @@ export function SiteHeader() {
             </a>
           );
         })}
+        <a href="/#email-list" onClick={() => setOpen(false)}>
+          Email list
+        </a>
         <a className="button small nav-cta" href="/#apply" onClick={() => setOpen(false)}>
           Apply to join
         </a>
