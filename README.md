@@ -1,4 +1,54 @@
-# vinext-starter
+# Boston Keto Community
+
+Greater Boston hub for keto and metabolic therapies. This site stores email-list signups, community applications, and coaching intro requests in Cloudflare D1.
+
+## Email list, alerts, and CSV export
+
+The email list lives in `email_subscribers`. New signups record `consented_at`. Duplicate emails stay idempotent and keep the original subscriber row.
+
+Apply to join and the `/coaching` intro form include an optional **Also join the Boston Keto Community email list** checkbox. When it is checked, that email is added to the list with a consent timestamp.
+
+### Environment variables
+
+Copy `.env.example` and set these in the hosting environment. For local Wrangler preview, put the same keys in `.dev.vars`.
+
+| Variable | Purpose |
+| --- | --- |
+| `RESEND_API_KEY` | Resend API key for organizer alerts |
+| `NOTIFICATION_EMAIL` | Inbox that receives alerts, typically Chris |
+| `NOTIFICATION_FROM_EMAIL` | Verified Resend from-address |
+| `ADMIN_EXPORT_TOKEN` | Secret required to download CSV exports |
+
+If the three notification variables are missing, form submissions still save to D1. The site logs that the alert was skipped and does not fail the request.
+
+When they are set, Chris receives a short email for:
+- email list signups
+- Apply to join submissions
+- `/coaching` intro requests
+
+### Download CSV files
+
+`GET /api/admin/export` returns a CSV when `ADMIN_EXPORT_TOKEN` is configured. Send the token as `Authorization: Bearer <token>`, `x-admin-export-token: <token>`, or `?token=<token>`.
+
+```sh
+curl -H "Authorization: Bearer $ADMIN_EXPORT_TOKEN" \
+  "https://boston-keto-community.cjd15.chatgpt.site/api/admin/export?type=subscribers" \
+  -o boston-keto-subscribers.csv
+
+curl -H "Authorization: Bearer $ADMIN_EXPORT_TOKEN" \
+  "https://boston-keto-community.cjd15.chatgpt.site/api/admin/export?type=applications" \
+  -o boston-keto-applications.csv
+
+curl -H "Authorization: Bearer $ADMIN_EXPORT_TOKEN" \
+  "https://boston-keto-community.cjd15.chatgpt.site/api/admin/export?type=coaching" \
+  -o boston-keto-coaching.csv
+```
+
+`type=subscribers`, `type=applications`, and `type=coaching` are the supported exports. Coaching rows are stored with `kind=coaching` so they stay separate from general contact messages. A missing token returns 401. An unset `ADMIN_EXPORT_TOKEN` returns 503.
+
+Apply `drizzle/0005_wealthy_blue_marvel.sql` after `0004_noisy_calypso.sql`. It adds `email_subscribers.consented_at` and `contact_messages.kind`, then backfills consent times from existing signup dates.
+
+## vinext-starter
 
 A clean full-stack starter running on [vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and Drizzle support.
 

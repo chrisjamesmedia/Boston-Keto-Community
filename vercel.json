@@ -1,0 +1,4 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "NEXT_BUILD=1 npx next build && node scripts/migrate.mjs"
+}

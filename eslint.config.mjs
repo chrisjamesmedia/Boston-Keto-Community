@@ -23,6 +23,14 @@ const eslintConfig = defineConfig([
       "react-hooks/set-state-in-effect": "off",
     },
   },
+  {
+    files: ["app/**/*.{ts,tsx}", "components/site-header.tsx", "components/site-footer.tsx"],
+    rules: {
+      // Vinext client-side next/link navigation currently throws in this starter,
+      // so internal page changes use native anchors, matching the original site.
+      "@next/next/no-html-link-for-pages": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

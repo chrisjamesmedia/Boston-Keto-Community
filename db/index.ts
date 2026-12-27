@@ -2,6 +2,10 @@ import { env } from "cloudflare:workers";
 import { drizzle } from "drizzle-orm/d1";
 import * as schema from "./schema";
 
+export async function getD1() {
+  return env.DB ?? null;
+}
+
 export function getDb() {
   if (!env.DB) {
     throw new Error(
