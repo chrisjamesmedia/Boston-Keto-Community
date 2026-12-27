@@ -17,8 +17,6 @@ export function NewsletterSignup() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: fd.get("email"),
-          firstName: fd.get("firstName"),
-          consent: fd.get("consent") === "on",
           website: fd.get("website"),
         }),
       });
@@ -37,7 +35,7 @@ export function NewsletterSignup() {
         <div>
           <h2>Join the email list</h2>
           <p>
-            Get notes on upcoming Boston and online events, community dinners, local meals, and new resources. A short signup is enough.
+            Get notes on upcoming Boston and online events, community dinners, local meals, and new resources.
           </p>
         </div>
         <div className="form-card">
@@ -45,18 +43,14 @@ export function NewsletterSignup() {
             <div className="success" role="status">
               <h3>You are on the list</h3>
               <p>Thanks for signing up. We will share community updates by email.</p>
-              <button className="textlink" onClick={() => setStatus("idle")}>
+              <button className="textlink" type="button" onClick={() => setStatus("idle")}>
                 Add another email
               </button>
             </div>
           ) : (
             <form onSubmit={submit}>
               <div className="fields">
-                <label>
-                  First name (optional)
-                  <input name="firstName" maxLength={80} autoComplete="given-name" />
-                </label>
-                <label>
+                <label className="full">
                   Email
                   <input name="email" type="email" required maxLength={254} autoComplete="email" placeholder="you@example.com" />
                 </label>
@@ -64,9 +58,6 @@ export function NewsletterSignup() {
               <div className="trap" aria-hidden="true">
                 <input name="website" tabIndex={-1} autoComplete="off" />
               </div>
-              <label className="consent">
-                <input type="checkbox" name="consent" required /> I agree to receive Boston Keto Community email updates.
-              </label>
               {error && (
                 <p className="error" role="alert">
                   {error}

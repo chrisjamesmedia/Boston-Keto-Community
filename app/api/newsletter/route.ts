@@ -5,7 +5,7 @@ import { z } from "zod";
 const schema = z.object({
   email: z.string().trim().email().max(254).transform((value) => value.toLowerCase()),
   firstName: z.string().trim().max(80).optional(),
-  consent: z.literal(true),
+  consent: z.boolean().optional(),
   website: z.string().max(0).optional(),
 });
 
@@ -14,7 +14,7 @@ export async function POST(request: Request) {
     const raw = await request.text();
     if (raw.length > 2000) return Response.json({ error: "Request too large." }, { status: 413 });
     const parsed = schema.safeParse(JSON.parse(raw));
-    if (!parsed.success) return Response.json({ error: "Please check the required fields and try again." }, { status: 400 });
+    if (!parsed.success) return Response.json({ error: "Please enter a valid email address." }, { status: 400 });
 
     const firstName = parsed.data.firstName || "";
     await upsertEmailSubscriber({

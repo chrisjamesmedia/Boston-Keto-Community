@@ -11,12 +11,6 @@ export function SiteFooter() {
         <a href="/#email-list">Email list</a>
         <a href="/#contact">Contact</a>
       </span>
-      <span className="footer-credit">
-        Photo:{" "}
-        <a href="https://commons.wikimedia.org/wiki/File:Boston_Common_in_the_fall_04.jpg" target="_blank" rel="noreferrer">
-          Dariusz Jemielniak / Wikimedia Commons (CC BY-SA 4.0)
-        </a>
-      </span>
     </footer>
   );
 }

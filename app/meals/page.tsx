@@ -40,6 +40,14 @@ export default function MealsPage() {
           A practical guide to meal prep, bakeries, butchers, and dining out around Greater Boston.
         </p>
       </section>
+      <section className="meals-banner">
+        <img
+          src="/images/keto-meal.svg"
+          alt="Whole-food ketogenic meal with seared wild salmon, avocado, roasted broccolini, and arugula salad"
+          width={1200}
+          height={675}
+        />
+      </section>
       <section className="section">
         <div className="preview-head">
           <h2>Featured partner</h2>

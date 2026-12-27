@@ -1,5 +1,6 @@
 import { ApplyForm } from "@/components/apply-form";
 import { ContactForm } from "@/components/contact-form";
+import { HeroEmailSignup } from "@/components/hero-email-signup";
 import { directoryListings } from "@/lib/directory";
 import { upcomingPreviewEvents } from "@/lib/events";
 
@@ -16,10 +17,8 @@ export default function Home() {
             <p className="intro">
               Boston Keto Community is the front door for people practicing ketogenic diets and metabolic therapies in Greater Boston and online. Find meals, events, a resource directory, and coaching.
             </p>
+            <HeroEmailSignup />
             <div className="hero-actions">
-              <a className="button" href="/#email-list">
-                Join the email list
-              </a>
               <a className="secondary" href="/meals">
                 Find meals and dining
               </a>
@@ -38,12 +37,7 @@ export default function Home() {
           width={1600}
           height={1200}
         />
-        <p className="photo-credit">
-          Boston Common in autumn. Photo:{" "}
-          <a href="https://commons.wikimedia.org/wiki/File:Boston_Common_in_the_fall_04.jpg" target="_blank" rel="noreferrer">
-            Dariusz Jemielniak / Wikimedia Commons (CC BY-SA 4.0)
-          </a>
-        </p>
+        <p className="photo-credit">Boston Common in autumn</p>
       </section>
 
       <section className="section pillars">
@@ -160,6 +154,13 @@ export default function Home() {
             <br />
             <a href="https://chrisjames.co">chrisjames.co</a>
           </p>
+          <img
+            className="section-photo"
+            src="/images/boston-neighborhood.svg"
+            alt="Classic Boston brick brownstone neighborhood street in autumn light"
+            width={1200}
+            height={675}
+          />
         </div>
       </section>
 
@@ -177,6 +178,13 @@ export default function Home() {
               See 1:1 coaching with Chris
             </a>
           </p>
+          <img
+            className="apply-photo"
+            src="/images/community-dinner.svg"
+            alt="Warm community dinner table set with whole-food ketogenic dishes"
+            width={1200}
+            height={675}
+          />
         </div>
         <div className="form-card">
           <ApplyForm />

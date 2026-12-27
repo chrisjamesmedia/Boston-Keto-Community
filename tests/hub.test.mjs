@@ -257,3 +257,17 @@ test("public pages and components omit unsolicited disclaimers", () => {
     );
   }
 });
+
+test("new editorial photos are bundled locally and wired into homepage and meals", () => {
+  for (const name of ["boston-neighborhood.svg", "community-dinner.svg", "keto-meal.svg"]) {
+    const file = readFileSync(new URL(`../public/images/${name}`, import.meta.url), "utf8");
+    assert.match(file, /<svg /);
+    assert.match(file, /data:image\/jpeg;base64,/);
+  }
+  const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+  const meals = readFileSync(new URL("../app/meals/page.tsx", import.meta.url), "utf8");
+  assert.match(home, /boston-neighborhood\.svg/);
+  assert.match(home, /community-dinner\.svg/);
+  assert.match(home, /<HeroEmailSignup \/>/);
+  assert.match(meals, /keto-meal\.svg/);
+});
