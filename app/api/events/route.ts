@@ -1,5 +1,4 @@
-import { getDb } from "@/db";
-import { eventSubmissions } from "@/db/schema";
+import { insertEventSubmission } from "@/lib/data";
 import { eventSubmissionSchema } from "@/lib/submissions";
 
 export async function POST(request: Request) {
@@ -9,7 +8,7 @@ export async function POST(request: Request) {
     const parsed = eventSubmissionSchema.safeParse(JSON.parse(raw));
     if (!parsed.success) return Response.json({ error: "Please check the required fields and try again." }, { status: 400 });
     const { name, email, title, host, format, startsAt, location, url, details } = parsed.data;
-    await getDb().insert(eventSubmissions).values({
+    await insertEventSubmission({
       name,
       email,
       title,
@@ -19,7 +18,6 @@ export async function POST(request: Request) {
       location,
       url: url || "",
       details,
-      status: "pending",
     });
     return Response.json({ ok: true });
   } catch {

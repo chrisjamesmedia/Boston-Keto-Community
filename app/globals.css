@@ -32,18 +32,15 @@ h3{font-size:1.18rem;letter-spacing:-.015em}
 .button:hover{background:var(--blue)}
 .button.small{min-height:43px;padding:8px 16px;font-size:.9rem;white-space:nowrap}
 .hero{background:linear-gradient(180deg,#17364f 0%,var(--deep) 100%);color:var(--cream);position:relative}
-.hero-inner{max-width:1250px;margin:auto;padding:72px 40px 68px;display:grid;grid-template-columns:1.8fr 1fr;gap:60px;align-items:center}
+.hero-inner{max-width:1140px;margin:auto;padding:92px 40px 84px}
+.hero-copy{max-width:760px}
+.hero-copy h1{max-width:14ch}
 .hero-copy .intro,.page-hero .intro{font-size:1.18rem;color:#d3e2e5;margin:22px 0 30px;max-width:690px;line-height:1.65}
 .hero-actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .hero .button,.page-hero .button{background:var(--cream);border-color:var(--cream);color:var(--deep)}
 .hero .button:hover,.page-hero .button:hover{background:#dce9e6}
 .hero .secondary,.page-hero .secondary{color:var(--cream)}
 .secondary{font-size:1rem;font-weight:600;text-underline-offset:5px}
-.weekly{background:#21445e;border:1px solid #6a8999;border-radius:16px;padding:16px 24px;box-shadow:var(--shadow)}
-.weekly dl>div{padding:16px 0;border-bottom:1px solid #547488}
-.weekly dl>div:last-child{border:0}
-.weekly dt{font-size:.9rem;color:#bfd3db;line-height:1.2}
-.weekly dd{font-size:1.23rem;margin-top:3px;font-weight:600;line-height:1.35}
 .section{max-width:1140px;margin:auto;padding:52px 40px;border-bottom:1px solid var(--line)}
 .section p,.community p,.apply p,.page-hero p,.info-card p{color:var(--muted);font-size:1.04rem}
 .section p+p,.community p+p,.apply p+p,.info-card p+p{margin-top:14px}
@@ -86,8 +83,8 @@ textarea{resize:vertical}
 footer{max-width:1140px;margin:auto;padding:28px 40px 34px;display:flex;justify-content:space-between;gap:16px;font-size:.88rem;color:var(--muted);flex-wrap:wrap}
 footer a{text-decoration:underline}
 .footer-links{display:flex;gap:16px;flex-wrap:wrap}
-.boston-banner{background:var(--deep);padding:0 0 18px}
-.boston-banner img{display:block;width:100%;height:min(48vw,520px);object-fit:cover;object-position:center 42%}
+.boston-banner{background:var(--deep);padding:0 0 22px}
+.boston-banner img{display:block;width:100%;height:min(56vw,620px);object-fit:cover;object-position:center 42%}
 .photo-credit,.footer-credit{max-width:1140px;margin:10px auto 0;padding:0 40px;font-size:.82rem;color:#d3e2e5}
 .photo-credit a,.footer-credit a{text-decoration:underline;text-underline-offset:3px}
 .footer-credit{padding:0;margin:0;color:var(--muted);flex-basis:100%}
@@ -120,11 +117,7 @@ footer a{text-decoration:underline}
 @media(max-width:850px){
   .nav{padding:16px 22px}
   .brand{font-size:1.08rem}
-  .hero-inner{padding:42px 22px;grid-template-columns:1fr;gap:26px}
-  .weekly{padding:5px 18px;display:block}
-  .weekly dl{display:grid;grid-template-columns:1fr 1fr;gap:0 17px}
-  .weekly dl>div:nth-child(5){border-bottom:0}
-  .weekly dd{font-size:1.06rem}
+  .hero-inner{padding:48px 22px 42px}
   .section,.page-hero{padding:32px 22px}
   .boston-banner img{height:min(62vw,320px)}
   .photo-credit{padding:0 22px}
@@ -143,12 +136,11 @@ footer a{text-decoration:underline}
 }
 @media(max-width:570px){
   .nav .brand{max-width:190px}
-  .hero-inner{padding:35px 20px}
+  .hero-inner{padding:40px 20px 36px}
+  .hero-copy h1{max-width:none}
   .hero-copy .intro,.page-hero .intro{font-size:1.04rem}
   .hero-actions{gap:16px}
   .menu-list{grid-template-columns:1fr;gap:0}
-  .weekly dd{font-size:1rem}
-  .weekly dt{font-size:.82rem}
   h1{font-size:clamp(2.2rem,10vw,3.1rem)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

@@ -192,6 +192,14 @@ test("apply and coaching forms offer an optional email list checkbox", () => {
   assert.doesNotMatch(coaching, /name="joinEmailList" required/);
 });
 
+test("homepage hero has no side card or eyebrow labels", () => {
+  const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+  const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+  assert.doesNotMatch(home, /className="weekly"|Email list<\/dt>|Non-clinical support/);
+  assert.doesNotMatch(css, /\.weekly/);
+  assert.match(home, /boston-common-fall\.jpg/);
+});
+
 test("card tags sit below titles and pages avoid eyebrow labels", () => {
   const files = [
     "../app/page.tsx",

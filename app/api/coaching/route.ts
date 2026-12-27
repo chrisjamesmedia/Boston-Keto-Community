@@ -1,5 +1,4 @@
-import { getDb } from "@/db";
-import { contactMessages } from "@/db/schema";
+import { insertContactMessage } from "@/lib/data";
 import { consentTimestamp, firstNameFromFullName, upsertEmailSubscriber } from "@/lib/email-list";
 import { clip, notifyOrganizer } from "@/lib/notify";
 import { z } from "zod";
@@ -24,7 +23,7 @@ export async function POST(request: Request) {
     const { name, email, format, help, joinEmailList } = parsed.data;
     const message = ["Coaching intro request", `Location / format: ${format}`, `Looking for help with: ${help}`].join("\n");
 
-    await getDb().insert(contactMessages).values({
+    await insertContactMessage({
       name,
       email,
       message,

@@ -1,5 +1,4 @@
-import { getDb } from "@/db";
-import { contactMessages } from "@/db/schema";
+import { insertContactMessage } from "@/lib/data";
 import { z } from "zod";
 
 const schema = z.object({
@@ -17,7 +16,7 @@ export async function POST(request: Request) {
     const parsed = schema.safeParse(JSON.parse(raw));
     if (!parsed.success) return Response.json({ error: "Please check the required fields." }, { status: 400 });
     const { name, email, message } = parsed.data;
-    await getDb().insert(contactMessages).values({ name, email, message, kind: "contact" });
+    await insertContactMessage({ name, email, message, kind: "contact" });
     return Response.json({ ok: true });
   } catch {
     return Response.json({ error: "We couldn't save your message. Please try again shortly." }, { status: 500 });

@@ -28,30 +28,6 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <aside className="weekly">
-            <dl>
-              <div>
-                <dt>Email list</dt>
-                <dd>Events, meals &amp; resources</dd>
-              </div>
-              <div>
-                <dt>Providers</dt>
-                <dd>Resource Directory</dd>
-              </div>
-              <div>
-                <dt>Coaching</dt>
-                <dd>Non-clinical support</dd>
-              </div>
-              <div>
-                <dt>Events</dt>
-                <dd>Boston and online</dd>
-              </div>
-              <div>
-                <dt>Meals</dt>
-                <dd>Local and regional partners</dd>
-              </div>
-            </dl>
-          </aside>
         </div>
       </section>
 

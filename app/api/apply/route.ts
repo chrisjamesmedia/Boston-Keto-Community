@@ -1,6 +1,5 @@
-import { getDb } from "@/db";
-import { applications } from "@/db/schema";
 import { applyParticipation, applyRoles, mapCommunityApply } from "@/lib/apply";
+import { insertApplication } from "@/lib/data";
 import { consentTimestamp, firstNameFromFullName, upsertEmailSubscriber } from "@/lib/email-list";
 import { clip, notifyOrganizer } from "@/lib/notify";
 import { z } from "zod";
@@ -54,15 +53,12 @@ export async function POST(request: Request) {
     const payload = JSON.parse(raw);
     const community = communitySchema.safeParse(payload);
     if (community.success) {
-      await getDb()
-        .insert(applications)
-        .values({
-          name: community.data.name,
-          email: community.data.email,
-          neighborhood: community.data.neighborhood,
-          ...mapCommunityApply(community.data),
-        })
-        .onConflictDoNothing();
+      await insertApplication({
+        name: community.data.name,
+        email: community.data.email,
+        neighborhood: community.data.neighborhood,
+        ...mapCommunityApply(community.data),
+      });
       await maybeJoinEmailList({
         join: community.data.joinEmailList,
         email: community.data.email,
@@ -89,7 +85,7 @@ export async function POST(request: Request) {
       return Response.json({ error: "Please check the required fields and try again." }, { status: 400 });
     }
 
-    const values = {
+    await insertApplication({
       name: legacy.data.name,
       email: legacy.data.email,
       neighborhood: legacy.data.neighborhood,
@@ -99,9 +95,7 @@ export async function POST(request: Request) {
       reason: legacy.data.reason,
       availability: legacy.data.availability || "",
       costSharing: legacy.data.costSharing,
-    };
-
-    await getDb().insert(applications).values(values).onConflictDoNothing();
+    });
     await maybeJoinEmailList({
       join: legacy.data.joinEmailList,
       email: legacy.data.email,

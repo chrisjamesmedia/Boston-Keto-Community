@@ -1,5 +1,4 @@
-import { getDb } from "@/db";
-import { emailSubscribers } from "@/db/schema";
+import { insertEmailSubscriber } from "@/lib/data";
 
 export function firstNameFromFullName(name: string | undefined | null): string {
   const trimmed = (name || "").trim();
@@ -16,12 +15,9 @@ export async function upsertEmailSubscriber(input: {
   firstName?: string;
   consentedAt?: string;
 }) {
-  await getDb()
-    .insert(emailSubscribers)
-    .values({
-      email: input.email,
-      firstName: (input.firstName || "").trim().slice(0, 80),
-      consentedAt: input.consentedAt || consentTimestamp(),
-    })
-    .onConflictDoNothing();
+  await insertEmailSubscriber({
+    email: input.email,
+    firstName: (input.firstName || "").trim().slice(0, 80),
+    consentedAt: input.consentedAt || consentTimestamp(),
+  });
 }

@@ -5,21 +5,21 @@ export type OrganizerNotice = {
   text: string;
 };
 
-function notificationConfig() {
+async function notificationConfig() {
   return {
-    apiKey: readRuntimeEnv("RESEND_API_KEY"),
-    to: readRuntimeEnv("NOTIFICATION_EMAIL"),
-    from: readRuntimeEnv("NOTIFICATION_FROM_EMAIL"),
+    apiKey: await readRuntimeEnv("RESEND_API_KEY"),
+    to: await readRuntimeEnv("NOTIFICATION_EMAIL"),
+    from: await readRuntimeEnv("NOTIFICATION_FROM_EMAIL"),
   };
 }
 
-export function notificationsConfigured() {
-  const config = notificationConfig();
+export async function notificationsConfigured() {
+  const config = await notificationConfig();
   return Boolean(config.apiKey && config.to && config.from);
 }
 
 export async function notifyOrganizer(notice: OrganizerNotice) {
-  const config = notificationConfig();
+  const config = await notificationConfig();
   if (!config.apiKey || !config.to || !config.from) {
     console.info(
       "Notification email skipped: set RESEND_API_KEY, NOTIFICATION_EMAIL, and NOTIFICATION_FROM_EMAIL to alert Chris.",

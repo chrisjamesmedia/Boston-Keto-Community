@@ -1,6 +1,4 @@
-import { desc, eq } from "drizzle-orm";
-import { getDb } from "@/db";
-import { applications, contactMessages, emailSubscribers } from "@/db/schema";
+import { listApplications, listCoachingMessages, listEmailSubscribers } from "@/lib/data";
 import { isExportType, safeEqual, toCsv } from "@/lib/csv";
 import { readRuntimeEnv } from "@/lib/env";
 
@@ -16,8 +14,12 @@ function readExportToken(request: Request) {
   return new URL(request.url).searchParams.get("token")?.trim() || "";
 }
 
+function field(row: Record<string, unknown>, camel: string, snake: string) {
+  return row[camel] ?? row[snake] ?? "";
+}
+
 export async function GET(request: Request) {
-  const configured = readRuntimeEnv("ADMIN_EXPORT_TOKEN");
+  const configured = await readRuntimeEnv("ADMIN_EXPORT_TOKEN");
   if (!configured) {
     return Response.json({ error: "CSV export is not configured." }, { status: 503 });
   }
@@ -36,25 +38,27 @@ export async function GET(request: Request) {
   }
 
   try {
-    const db = getDb();
     let csv = "";
     let filename = "boston-keto-export.csv";
 
     if (type === "subscribers") {
-      const rows = await db.select().from(emailSubscribers).orderBy(desc(emailSubscribers.createdAt));
+      const rows = await listEmailSubscribers();
       csv = toCsv(
         ["id", "email", "first_name", "consented_at", "created_at"],
-        rows.map((row) => ({
-          id: row.id,
-          email: row.email,
-          first_name: row.firstName,
-          consented_at: row.consentedAt,
-          created_at: row.createdAt,
-        })),
+        rows.map((row) => {
+          const record = row as Record<string, unknown>;
+          return {
+            id: field(record, "id", "id"),
+            email: field(record, "email", "email"),
+            first_name: field(record, "firstName", "first_name"),
+            consented_at: field(record, "consentedAt", "consented_at"),
+            created_at: field(record, "createdAt", "created_at"),
+          };
+        }),
       );
       filename = "boston-keto-subscribers.csv";
     } else if (type === "applications") {
-      const rows = await db.select().from(applications).orderBy(desc(applications.createdAt));
+      const rows = await listApplications();
       csv = toCsv(
         [
           "id",
@@ -69,37 +73,39 @@ export async function GET(request: Request) {
           "cost_sharing",
           "created_at",
         ],
-        rows.map((row) => ({
-          id: row.id,
-          name: row.name,
-          email: row.email,
-          neighborhood: row.neighborhood,
-          meals: row.meals,
-          dinners: row.dinners,
-          interest: row.interest,
-          reason: row.reason,
-          availability: row.availability,
-          cost_sharing: row.costSharing,
-          created_at: row.createdAt,
-        })),
+        rows.map((row) => {
+          const record = row as Record<string, unknown>;
+          return {
+            id: field(record, "id", "id"),
+            name: field(record, "name", "name"),
+            email: field(record, "email", "email"),
+            neighborhood: field(record, "neighborhood", "neighborhood"),
+            meals: field(record, "meals", "meals"),
+            dinners: field(record, "dinners", "dinners"),
+            interest: field(record, "interest", "interest"),
+            reason: field(record, "reason", "reason"),
+            availability: field(record, "availability", "availability"),
+            cost_sharing: field(record, "costSharing", "cost_sharing"),
+            created_at: field(record, "createdAt", "created_at"),
+          };
+        }),
       );
       filename = "boston-keto-applications.csv";
     } else {
-      const rows = await db
-        .select()
-        .from(contactMessages)
-        .where(eq(contactMessages.kind, "coaching"))
-        .orderBy(desc(contactMessages.createdAt));
+      const rows = await listCoachingMessages();
       csv = toCsv(
         ["id", "name", "email", "kind", "message", "created_at"],
-        rows.map((row) => ({
-          id: row.id,
-          name: row.name,
-          email: row.email,
-          kind: row.kind,
-          message: row.message,
-          created_at: row.createdAt,
-        })),
+        rows.map((row) => {
+          const record = row as Record<string, unknown>;
+          return {
+            id: field(record, "id", "id"),
+            name: field(record, "name", "name"),
+            email: field(record, "email", "email"),
+            kind: field(record, "kind", "kind"),
+            message: field(record, "message", "message"),
+            created_at: field(record, "createdAt", "created_at"),
+          };
+        }),
       );
       filename = "boston-keto-coaching.csv";
     }

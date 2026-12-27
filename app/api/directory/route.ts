@@ -1,5 +1,4 @@
-import { getDb } from "@/db";
-import { directorySubmissions } from "@/db/schema";
+import { insertDirectorySubmission } from "@/lib/data";
 import { directorySubmissionSchema } from "@/lib/submissions";
 
 export async function POST(request: Request) {
@@ -9,7 +8,7 @@ export async function POST(request: Request) {
     const parsed = directorySubmissionSchema.safeParse(JSON.parse(raw));
     if (!parsed.success) return Response.json({ error: "Please check the required fields and try again." }, { status: 400 });
     const { name, email, listingName, kind, category, location, url, focus, notes } = parsed.data;
-    await getDb().insert(directorySubmissions).values({
+    await insertDirectorySubmission({
       name,
       email,
       listingName,
@@ -19,7 +18,6 @@ export async function POST(request: Request) {
       url: url || "",
       focus,
       notes: notes || "",
-      status: "community-suggested",
     });
     return Response.json({ ok: true });
   } catch {
