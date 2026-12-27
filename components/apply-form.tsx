@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { applyParticipation, applyRoles } from "@/lib/apply";
 
 export function ApplyForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -10,20 +11,30 @@ export function ApplyForm() {
     e.preventDefault();
     setStatus("loading");
     setError("");
-    const fd = new FormData(e.currentTarget);
+    const form = e.currentTarget;
+    const fd = new FormData(form);
+    const participation = fd.getAll("participation").map(String);
+    if (participation.length === 0) {
+      setError("Please choose at least one way you would like to participate.");
+      setStatus("error");
+      return;
+    }
+    const values = {
+      name: fd.get("name"),
+      email: fd.get("email"),
+      neighborhood: fd.get("neighborhood"),
+      role: fd.get("role"),
+      participation,
+      reason: fd.get("reason"),
+      consent: fd.get("consent") === "on",
+      joinEmailList: fd.get("joinEmailList") === "on",
+      website: fd.get("website"),
+    };
     try {
       const r = await fetch("/api/apply", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: fd.get("name"),
-          email: fd.get("email"),
-          neighborhood: fd.get("neighborhood"),
-          note: fd.get("note"),
-          consent: fd.get("consent") === "on",
-          joinEmailList: fd.get("joinEmailList") === "on",
-          website: fd.get("website"),
-        }),
+        body: JSON.stringify(values),
       });
       const j = (await r.json()) as { error?: string };
       if (!r.ok) throw Error(j.error || "Please try again.");
@@ -37,9 +48,9 @@ export function ApplyForm() {
   if (status === "success") {
     return (
       <div className="success" role="status">
-        <h3>You’re on the dinner list</h3>
-        <p>Thanks for raising your hand. We’ll reach out when we plan the next Greater Boston keto dinner.</p>
-        <button className="textlink" type="button" onClick={() => setStatus("idle")}>
+        <h3>Welcome — we received your note</h3>
+        <p>Thanks for joining Boston Keto Community. We will be in touch as gatherings, meals, and ways to help take shape.</p>
+        <button className="textlink" onClick={() => setStatus("idle")}>
           Submit another response
         </button>
       </div>
@@ -51,31 +62,45 @@ export function ApplyForm() {
       <div className="fields">
         <label>
           Name
-          <input name="name" required maxLength={120} autoComplete="name" />
+          <input name="name" required maxLength={120} autoComplete="name" placeholder="Full name" />
         </label>
         <label>
           Email
-          <input name="email" type="email" required maxLength={254} autoComplete="email" />
+          <input name="email" type="email" required maxLength={254} autoComplete="email" placeholder="you@example.com" />
         </label>
         <label className="full">
-          Neighborhood or city
-          <input name="neighborhood" required maxLength={120} placeholder="e.g., Somerville, Back Bay, Cambridge" />
+          Where are you based?
+          <input name="neighborhood" required maxLength={120} placeholder="Neighborhood or town" />
         </label>
         <label className="full">
-          Note (optional)
-          <textarea
-            name="note"
-            maxLength={800}
-            rows={3}
-            placeholder="Best nights of the week, neighborhood preferences, or if you’d like to help host. Please do not include medical information."
-          />
+          Role / background
+          <select name="role" required defaultValue="">
+            <option value="" disabled>
+              Choose one
+            </option>
+            {applyRoles.map((role) => (
+              <option key={role}>{role}</option>
+            ))}
+          </select>
+        </label>
+        <fieldset className="full check-group">
+          <legend>How would you like to participate?</legend>
+          {applyParticipation.map((item) => (
+            <label className="consent" key={item}>
+              <input type="checkbox" name="participation" value={item} /> {item}
+            </label>
+          ))}
+        </fieldset>
+        <label className="full">
+          What brings you here, or how would you like to get involved?
+          <textarea name="reason" required maxLength={800} rows={3} placeholder="A short note is enough. Please do not include medical information." />
         </label>
       </div>
       <div className="trap" aria-hidden="true">
         <input name="website" tabIndex={-1} autoComplete="off" />
       </div>
       <label className="consent">
-        <input type="checkbox" name="consent" required /> I agree to be contacted about Boston Keto Community dinners.
+        <input type="checkbox" name="consent" required /> I agree to be contacted about Boston Keto Community. My response will be used by the organizer and will not be posted publicly.
       </label>
       <label className="consent">
         <input type="checkbox" name="joinEmailList" /> Also join the Boston Keto Community email list
@@ -86,7 +111,7 @@ export function ApplyForm() {
         </p>
       )}
       <button className="button submit" type="submit" disabled={status === "loading"}>
-        {status === "loading" ? "Submitting…" : "Join the dinner list"}
+        {status === "loading" ? "Submitting…" : "Apply to join"}
       </button>
       <p className="small-note">Please do not include medical information.</p>
     </form>

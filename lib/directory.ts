@@ -1,6 +1,7 @@
 export const directoryCategories = [
   "Clinicians",
   "Dietitians",
+  "Coaches",
   "Community Resources",
   "Meal Providers",
 ] as const;
@@ -82,5 +83,16 @@ export const directoryListings: DirectoryListing[] = [
       "Keto meal prep, bakery, and therapeutic-ratio meals; Thursday–Saturday pickup and delivery across Central Massachusetts towns (not delivering to Boston yet).",
     href: "https://www.dadsketo.com/",
     hrefLabel: "dadsketo.com",
+  },
+  {
+    id: "bkc-coaching",
+    name: "Boston Keto Community Coaching",
+    role: "Metabolic therapy health coaching",
+    category: "Coaches",
+    location: "Greater Boston / Online",
+    focus:
+      "1:1 non-clinical ketogenic and metabolic therapy coaching with Chris James for Greater Boston and online. Educational and lifestyle support that pairs alongside a person’s own clinician.",
+    href: "/coaching",
+    hrefLabel: "Request a coaching intro call",
   },
 ];

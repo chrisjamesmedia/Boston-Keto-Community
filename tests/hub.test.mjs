@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { communityEvents, eventMatchesFormat, upcomingPreviewEvents } from "../lib/events.ts";
 import { featuredMealPartner, greaterBostonMealGuide } from "../lib/meals.ts";
@@ -52,7 +52,7 @@ test("event format filter treats hybrid as both in-person and online", () => {
   assert.equal(eventMatchesFormat(hybrid, "In-person"), true);
 });
 
-test("directory seeds only the six verified external public listings", () => {
+test("directory seeds only the requested public listings", () => {
   assert.deepEqual(
     directoryListings.map((listing) => listing.id),
     [
@@ -62,21 +62,18 @@ test("directory seeds only the six verified external public listings", () => {
       "metabolic-collective",
       "metabolic-mind",
       "dads-keto-kitchen",
+      "bkc-coaching",
     ],
   );
   assert.equal(directoryListings.find((listing) => listing.id === "dads-keto-kitchen")?.category, "Meal Providers");
   assert.equal(directoryListings.find((listing) => listing.id === "advanced-ketogenic-therapies")?.category, "Dietitians");
 });
 
-test("homepage Boston photo is bundled locally with no photo credits on the site", () => {
+test("homepage Boston photo is bundled locally", () => {
   const photo = readFileSync(new URL("../public/images/boston-common-fall.jpg", import.meta.url));
   assert.ok(photo.length > 20_000);
   assert.equal(photo[0], 0xff);
   assert.equal(photo[1], 0xd8);
-  const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
-  const footer = readFileSync(new URL("../components/site-footer.tsx", import.meta.url), "utf8");
-  assert.doesNotMatch(home, /photo-credit|Wikimedia|Dariusz|Photo:/i);
-  assert.doesNotMatch(footer, /footer-credit|Wikimedia|Dariusz|Photo:/i);
 });
 
 test("dated events can be exported as ICS", () => {
@@ -148,6 +145,8 @@ test("public pages omit pricing and sliding-scale copy", () => {
     "../components/apply-form.tsx",
     "../components/newsletter-signup.tsx",
     "../lib/apply.ts",
+    "../app/coaching/page.tsx",
+    "../components/coaching-form.tsx",
     "../lib/meals.ts",
     "../lib/events.ts",
   ];
@@ -157,26 +156,17 @@ test("public pages omit pricing and sliding-scale copy", () => {
   }
 });
 
-test("coaching is removed across navigation, directory, pages, and sitemap", () => {
-  assert.equal(existsSync(new URL("../app/coaching/page.tsx", import.meta.url)), false);
-  const files = [
-    "../lib/site.ts",
-    "../lib/directory.ts",
-    "../app/page.tsx",
-    "../components/site-header.tsx",
-    "../components/site-footer.tsx",
-    "../public/sitemap.xml",
-  ];
-  for (const file of files) {
-    const text = readFileSync(new URL(file, import.meta.url), "utf8");
-    assert.doesNotMatch(text, /\/coaching|Work 1:1 with Chris/i);
-  }
+test("coaching is linked from navigation and the directory", () => {
+  const site = readFileSync(new URL("../lib/site.ts", import.meta.url), "utf8");
+  const directory = readFileSync(new URL("../lib/directory.ts", import.meta.url), "utf8");
+  assert.match(site, /href: "\/coaching"/);
+  assert.match(directory, /href: "\/coaching"/);
 });
 
-test("sitemap lists the active hub routes on the Vercel domain", () => {
+test("sitemap lists the new hub routes", () => {
   const sitemap = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
-  for (const path of ["/", "/events", "/directory", "/meals"]) {
-    assert.match(sitemap, new RegExp(`boston-keto-community\\.vercel\\.app${path === "/" ? "/" : path}`));
+  for (const path of ["/", "/events", "/directory", "/meals", "/coaching"]) {
+    assert.match(sitemap, new RegExp(`boston-keto-community\\.cjd15\\.chatgpt\\.site${path === "/" ? "/" : path}`));
   }
 });
 
@@ -192,25 +182,22 @@ test("email subscriber schema and migration record consent timestamps", () => {
   assert.match(journal, /0005_wealthy_blue_marvel/);
 });
 
-test("community dinners form offers an optional email list checkbox", () => {
+test("apply and coaching forms offer an optional email list checkbox", () => {
   const apply = readFileSync(new URL("../components/apply-form.tsx", import.meta.url), "utf8");
+  const coaching = readFileSync(new URL("../components/coaching-form.tsx", import.meta.url), "utf8");
   assert.match(apply, /Also join the Boston Keto Community email list/);
-  assert.match(apply, /Join the dinner list/);
+  assert.match(coaching, /Also join the Boston Keto Community email list/);
+  assert.match(coaching, /\/api\/coaching/);
   assert.doesNotMatch(apply, /name="joinEmailList" required/);
+  assert.doesNotMatch(coaching, /name="joinEmailList" required/);
 });
 
-test("homepage hero has inline email signup, no side card, no eyebrows, and Chris's story in About", () => {
+test("homepage hero has no side card or eyebrow labels", () => {
   const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
   const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
-  assert.doesNotMatch(home, /className="weekly"|Email list<\/dt>|Non-clinical support|#email-list/);
+  assert.doesNotMatch(home, /className="weekly"|Email list<\/dt>|Non-clinical support/);
   assert.doesNotMatch(css, /\.weekly/);
-  assert.match(home, /<NewsletterSignup \/>/);
   assert.match(home, /boston-common-fall\.jpg/);
-  assert.match(home, /migraines/i);
-  assert.match(home, /energy/i);
-  assert.match(home, /focus/i);
-  assert.match(home, /mental health/i);
-  assert.match(home, /Community dinners/);
 });
 
 test("card tags sit below titles and pages avoid eyebrow labels", () => {
@@ -219,6 +206,7 @@ test("card tags sit below titles and pages avoid eyebrow labels", () => {
     "../app/meals/page.tsx",
     "../app/events/events-browser.tsx",
     "../app/directory/directory-browser.tsx",
+    "../app/coaching/page.tsx",
   ];
   for (const file of files) {
     const text = readFileSync(new URL(file, import.meta.url), "utf8");

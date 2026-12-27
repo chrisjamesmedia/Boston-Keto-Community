@@ -17,8 +17,8 @@ export function NewsletterSignup() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: fd.get("email"),
-          firstName: "",
-          consent: true,
+          firstName: fd.get("firstName"),
+          consent: fd.get("consent") === "on",
           website: fd.get("website"),
         }),
       });
@@ -31,45 +31,54 @@ export function NewsletterSignup() {
     }
   }
 
-  if (status === "success") {
-    return (
-      <div className="hero-signup-success" role="status">
-        <p>You’re on the email list. We’ll send occasional notes on Boston events, dinners, and local meals.</p>
-        <button className="textlink hero-reset" type="button" onClick={() => setStatus("idle")}>
-          Add another email
-        </button>
-      </div>
-    );
-  }
-
   return (
-    <form className="hero-signup" onSubmit={submit} aria-label="Join the email list">
-      <div className="hero-signup-row">
-        <label className="sr-only" htmlFor="hero-email">
-          Email address
-        </label>
-        <input
-          id="hero-email"
-          name="email"
-          type="email"
-          required
-          maxLength={254}
-          autoComplete="email"
-          placeholder="Enter your email"
-        />
-        <div className="trap" aria-hidden="true">
-          <input name="website" tabIndex={-1} autoComplete="off" />
+    <section className="newsletter" id="email-list">
+      <div className="newsletter-inner">
+        <div>
+          <h2>Join the email list</h2>
+          <p>
+            Get notes on upcoming Boston and online events, community dinners, local meals, and new resources. A short signup is enough.
+          </p>
         </div>
-        <button className="button" type="submit" disabled={status === "loading"}>
-          {status === "loading" ? "Joining…" : "Join the email list"}
-        </button>
+        <div className="form-card">
+          {status === "success" ? (
+            <div className="success" role="status">
+              <h3>You are on the list</h3>
+              <p>Thanks for signing up. We will share community updates by email.</p>
+              <button className="textlink" onClick={() => setStatus("idle")}>
+                Add another email
+              </button>
+            </div>
+          ) : (
+            <form onSubmit={submit}>
+              <div className="fields">
+                <label>
+                  First name (optional)
+                  <input name="firstName" maxLength={80} autoComplete="given-name" />
+                </label>
+                <label>
+                  Email
+                  <input name="email" type="email" required maxLength={254} autoComplete="email" placeholder="you@example.com" />
+                </label>
+              </div>
+              <div className="trap" aria-hidden="true">
+                <input name="website" tabIndex={-1} autoComplete="off" />
+              </div>
+              <label className="consent">
+                <input type="checkbox" name="consent" required /> I agree to receive Boston Keto Community email updates.
+              </label>
+              {error && (
+                <p className="error" role="alert">
+                  {error}
+                </p>
+              )}
+              <button className="button submit" type="submit" disabled={status === "loading"}>
+                {status === "loading" ? "Signing up…" : "Join the email list"}
+              </button>
+            </form>
+          )}
+        </div>
       </div>
-      {error && (
-        <p className="hero-signup-error" role="alert">
-          {error}
-        </p>
-      )}
-      <p className="hero-signup-note">Occasional updates on Boston keto events, community dinners, and local meals.</p>
-    </form>
+    </section>
   );
 }

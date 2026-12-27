@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { NewsletterSignup } from "@/components/newsletter-signup";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { siteName, siteUrl } from "@/lib/site";
@@ -6,7 +7,7 @@ import "./globals.css";
 
 const title = "Boston Keto Community | Keto & Metabolic Therapies in Greater Boston";
 const description =
-  "A Greater Boston and online hub for keto and metabolic therapies: local meals and dining, community dinners, upcoming events, and a public resource directory.";
+  "A Greater Boston and online hub for keto and metabolic therapies: meal partners, community events, a public resource directory, coaching, and an email list for local updates.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -34,6 +35,19 @@ const structuredData = {
       founder: { "@type": "Person", name: "Chris James", url: "https://chrisjames.co" },
     },
     {
+      "@type": "Service",
+      "@id": siteUrl + "/#meal-prep",
+      name: "Ketogenic meal partners",
+      serviceType: "Ketogenic meal providers and community dinners",
+      provider: { "@id": siteUrl + "/#organization" },
+      areaServed: [
+        { "@type": "AdministrativeArea", name: "Greater Boston, Massachusetts" },
+        { "@type": "AdministrativeArea", name: "Massachusetts" },
+      ],
+      url: siteUrl + "/meals",
+      description: "A guide to ketogenic meal partners serving Greater Boston and Massachusetts, plus optional community dinners.",
+    },
+    {
       "@type": "WebSite",
       "@id": siteUrl + "/#website",
       name: siteName,
@@ -52,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <SiteHeader />
         {children}
+        <NewsletterSignup />
         <SiteFooter />
       </body>
     </html>
