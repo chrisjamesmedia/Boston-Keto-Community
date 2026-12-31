@@ -20,8 +20,6 @@ export function CoachingForm() {
           email: fd.get("email"),
           format: fd.get("format"),
           help: fd.get("help"),
-          consent: fd.get("consent") === "on",
-          joinEmailList: fd.get("joinEmailList") === "on",
           website: fd.get("website"),
         }),
       });
@@ -37,11 +35,11 @@ export function CoachingForm() {
   if (status === "success") {
     return (
       <div className="success" role="status">
-        <h3>Request received</h3>
-        <p>Thanks for asking about coaching. Chris will follow up about an intro call.</p>
-        <button className="textlink" onClick={() => setStatus("idle")}>
-          Send another request
-        </button>
+        <h3>Inquiry received</h3>
+        <p>Thanks for reaching out. You can book a free intro call now, and Chris will follow up about availability.</p>
+        <a className="button calendly-cta" href="https://calendly.com/chrisjames3" target="_blank" rel="noreferrer">
+          Book a free intro call
+        </a>
       </div>
     );
   }
@@ -58,7 +56,11 @@ export function CoachingForm() {
           <input name="email" type="email" required maxLength={254} autoComplete="email" />
         </label>
         <label className="full">
-          Location / format
+          What are you hoping to work on?
+          <textarea name="help" required maxLength={1200} rows={4} />
+        </label>
+        <label className="full">
+          Where are you based?
           <select name="format" required defaultValue="">
             <option value="" disabled>
               Choose one
@@ -67,27 +69,17 @@ export function CoachingForm() {
             <option>Online</option>
           </select>
         </label>
-        <label className="full">
-          What are you looking for help with?
-          <textarea name="help" required maxLength={1200} rows={4} placeholder="Day-to-day keto practice, meal planning, accountability, or something else." />
-        </label>
       </div>
       <div className="trap" aria-hidden="true">
         <input name="website" tabIndex={-1} autoComplete="off" />
       </div>
-      <label className="consent">
-        <input type="checkbox" name="consent" required /> I agree to be contacted about this coaching request.
-      </label>
-      <label className="consent">
-        <input type="checkbox" name="joinEmailList" /> Also join the Boston Keto Community email list
-      </label>
       {error && (
         <p className="error" role="alert">
           {error}
         </p>
       )}
       <button className="button submit" type="submit" disabled={status === "loading"}>
-        {status === "loading" ? "Sending…" : "Request a coaching intro call"}
+        {status === "loading" ? "Sending…" : "Inquire for availability"}
       </button>
     </form>
   );

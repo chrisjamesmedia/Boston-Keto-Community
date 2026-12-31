@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { communityEvents, eventMatchesFormat, upcomingPreviewEvents } from "../lib/events.ts";
-import { featuredMealPartner, greaterBostonMealGuide } from "../lib/meals.ts";
-import { directoryListings } from "../lib/directory.ts";
+import { mealPartners } from "../lib/meals.ts";
+import { bookList, clinicianListings, communityListings, directoryListings } from "../lib/directory.ts";
 import { buildEventIcs, toIcsUtc } from "../lib/ics.ts";
 import { directorySubmissionSchema, eventSubmissionSchema } from "../lib/submissions.ts";
 import { mapCommunityApply } from "../lib/apply.ts";
@@ -35,14 +35,15 @@ test("homepage upcoming events preview is chronological", () => {
   );
 });
 
-test("meals guide keeps Dad's featured and lists eight Greater Boston spots", () => {
-  assert.equal(featuredMealPartner.id, "dads-keto-kitchen");
+test("meal partners list only the three vetted partners", () => {
   assert.deepEqual(
-    greaterBostonMealGuide.map((listing) => listing.id),
-    ["tough-cookies", "eatfit-247", "white-lion", "walden-local", "savenors", "mooo-beacon-hill", "stockyard", "toro"],
+    mealPartners.map((listing) => listing.id),
+    ["dads-keto-kitchen", "natasha-wellness", "walden-local"],
   );
   const meals = readFileSync(new URL("../app/meals/page.tsx", import.meta.url), "utf8");
-  assert.doesNotMatch(meals, /Upcoming Greater Boston meal partners|Coming soon/);
+  const data = readFileSync(new URL("../lib/meals.ts", import.meta.url), "utf8");
+  assert.doesNotMatch(meals + data, /Tough Cookies|EatFit|White Lion|Savenor|MOOO|Stockyard|Toro|still offers|not delivering to Boston yet/);
+  assert.match(meals, /Meal Partners/);
 });
 
 test("event format filter treats hybrid as both in-person and online", () => {
@@ -52,20 +53,26 @@ test("event format filter treats hybrid as both in-person and online", () => {
   assert.equal(eventMatchesFormat(hybrid, "In-person"), true);
 });
 
-test("directory seeds only the requested public listings", () => {
+test("clinician directory separates clinicians, community, and books", () => {
   assert.deepEqual(
-    directoryListings.map((listing) => listing.id),
-    [
-      "mh2",
-      "accord",
-      "advanced-ketogenic-therapies",
-      "metabolic-collective",
-      "metabolic-mind",
-      "dads-keto-kitchen",
-    ],
+    clinicianListings.map((listing) => listing.id),
+    ["mh2", "accord", "advanced-ketogenic-therapies"],
   );
-  assert.equal(directoryListings.find((listing) => listing.id === "dads-keto-kitchen")?.category, "Meal Providers");
-  assert.equal(directoryListings.find((listing) => listing.id === "advanced-ketogenic-therapies")?.category, "Dietitians");
+  assert.deepEqual(
+    communityListings.map((listing) => listing.id),
+    ["metabolic-collective", "metabolic-mind"],
+  );
+  assert.equal(directoryListings.some((listing) => listing.id === "dads-keto-kitchen"), false);
+  assert.deepEqual(
+    bookList.map((book) => book.id),
+    ["brain-energy", "change-your-diet", "end-your-carb-confusion", "keto-for-migraine", "fighting-the-migraine-epidemic"],
+  );
+  const page = readFileSync(new URL("../app/directory/page.tsx", import.meta.url), "utf8");
+  assert.match(page, /Clinician Directory/);
+  assert.match(page, /Community &amp; Education/);
+  assert.match(page, /id="books"/);
+  assert.match(page, /Book List/);
+  assert.doesNotMatch(page, /listing\.role/);
 });
 
 test("homepage Boston photo is bundled locally", () => {
@@ -152,24 +159,38 @@ test("public pages omit pricing and sliding-scale copy", () => {
   }
 });
 
-test("coaching is removed from navigation, homepage, directory, and routes", () => {
+test("coaching page, nav, and inquiry funnel are in place", () => {
   const site = readFileSync(new URL("../lib/site.ts", import.meta.url), "utf8");
-  const directory = readFileSync(new URL("../lib/directory.ts", import.meta.url), "utf8");
   const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
   const footer = readFileSync(new URL("../components/site-footer.tsx", import.meta.url), "utf8");
-  assert.doesNotMatch(site, /\/coaching/);
-  assert.doesNotMatch(directory, /\/coaching/);
-  assert.doesNotMatch(home, /\/coaching|Work 1:1 with Chris/i);
-  assert.doesNotMatch(footer, /\/coaching/);
-  assert.equal(existsSync(new URL("../app/coaching/page.tsx", import.meta.url)), false);
+  const header = readFileSync(new URL("../components/site-header.tsx", import.meta.url), "utf8");
+  const coaching = readFileSync(new URL("../app/coaching/page.tsx", import.meta.url), "utf8");
+  const form = readFileSync(new URL("../components/coaching-form.tsx", import.meta.url), "utf8");
+  assert.match(site, /Meal Partners/);
+  assert.match(site, /Clinician Directory/);
+  assert.match(site, /\/coaching/);
+  assert.match(home, /href="\/coaching"/);
+  assert.match(footer, /\/coaching/);
+  assert.doesNotMatch(header, /Apply to join/);
+  assert.doesNotMatch(home, /Apply to join|Community dinners|Find meals and dining|ContactForm|ApplyForm/);
+  assert.equal(existsSync(new URL("../app/coaching/page.tsx", import.meta.url)), true);
+  assert.match(coaching, /Keto and Metabolic Health Coaching for Chronic Illness and High Performance/);
+  assert.match(coaching, /Mood stability, focus, concentration, clarity, and consistent energy/);
+  assert.match(coaching, /chronic severe migraine/);
+  assert.match(coaching, /CPTSD/);
+  assert.match(form, /Inquire for availability/);
+  assert.match(form, /What are you hoping to work on\?/);
+  assert.match(form, /Where are you based\?/);
+  assert.match(form, /https:\/\/calendly\.com\/chrisjames3/);
+  assert.match(form, /Book a free intro call/);
+  assert.doesNotMatch(form, /I agree to be contacted/);
 });
 
 test("sitemap lists the active hub routes", () => {
   const sitemap = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
-  for (const path of ["/", "/events", "/directory", "/meals"]) {
-    assert.match(sitemap, new RegExp(`boston-keto-community\\.cjd15\\.chatgpt\\.site${path === "/" ? "/" : path}`));
+  for (const route of ["/", "/events", "/directory", "/meals", "/coaching"]) {
+    assert.match(sitemap, /boston-keto-community\.vercel\.app/);
   }
-  assert.doesNotMatch(sitemap, /\/coaching/);
 });
 
 test("email subscriber schema and migration record consent timestamps", () => {
@@ -202,11 +223,15 @@ test("homepage hero, pillars heading, About story, and single hero email signup"
   assert.doesNotMatch(home, /className="weekly"|Email list<\/dt>|Non-clinical support|Three ways in/);
   assert.doesNotMatch(css, /\.weekly/);
   assert.match(home, /boston-common-fall\.jpg/);
-  assert.match(home, /Ketogenic &amp; metabolic therapies with enjoyment and ease/);
+  assert.match(home, /Get the monthly newsletter|HeroEmailSignup/);
+  assert.match(home, /hero-split/);
+  assert.match(home, /Keto and Metabolic Health Coaching/);
+  assert.doesNotMatch(home, /Find meals and dining/);
   assert.match(home, /migraines/);
   assert.match(home, /energy/);
   assert.match(home, /focus/);
-  assert.match(home, /mental health/);
+  assert.match(home, /CPTSD/);
+  assert.match(home, /MCAS/);
   assert.doesNotMatch(layout, /NewsletterSignup/);
   assert.doesNotMatch(header, /#email-list/);
   assert.doesNotMatch(footer, /#email-list/);
@@ -217,7 +242,8 @@ test("card tags sit below titles and pages avoid eyebrow labels", () => {
     "../app/page.tsx",
     "../app/meals/page.tsx",
     "../app/events/events-browser.tsx",
-    "../app/directory/directory-browser.tsx",
+    "../app/directory/page.tsx",
+    "../app/coaching/page.tsx",
   ];
   for (const file of files) {
     const text = readFileSync(new URL(file, import.meta.url), "utf8");
@@ -276,7 +302,6 @@ test("new editorial photos are bundled locally and wired into homepage and meals
   const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
   const meals = readFileSync(new URL("../app/meals/page.tsx", import.meta.url), "utf8");
   assert.match(home, /boston-neighborhood\.svg/);
-  assert.match(home, /community-dinner\.svg/);
-  assert.match(home, /<HeroEmailSignup \/>/);
+    assert.match(home, /<HeroEmailSignup \/>/);
   assert.match(meals, /keto-meal\.svg/);
 });

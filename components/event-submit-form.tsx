@@ -15,7 +15,7 @@ export function EventSubmitForm() {
       const r = await fetch("/api/events", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...Object.fromEntries(fd), consent: fd.get("consent") === "on" }),
+        body: JSON.stringify({ ...Object.fromEntries(fd), consent: true }),
       });
       const j = (await r.json()) as { error?: string };
       if (!r.ok) throw Error(j.error || "Please try again.");
@@ -85,9 +85,6 @@ export function EventSubmitForm() {
       <div className="trap" aria-hidden="true">
         <input name="website" tabIndex={-1} autoComplete="off" />
       </div>
-      <label className="consent">
-        <input type="checkbox" name="consent" required /> I agree to be contacted about this submission.
-      </label>
       {error && (
         <p className="error" role="alert">
           {error}

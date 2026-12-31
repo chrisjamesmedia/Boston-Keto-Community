@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://boston-keto-community.cjd15.chatgpt.site/</loc>
+    <loc>https://boston-keto-community.vercel.app/</loc>
   </url>
   <url>
-    <loc>https://boston-keto-community.cjd15.chatgpt.site/meals</loc>
+    <loc>https://boston-keto-community.vercel.app/meals</loc>
   </url>
   <url>
-    <loc>https://boston-keto-community.cjd15.chatgpt.site/events</loc>
+    <loc>https://boston-keto-community.vercel.app/events</loc>
   </url>
   <url>
-    <loc>https://boston-keto-community.cjd15.chatgpt.site/directory</loc>
+    <loc>https://boston-keto-community.vercel.app/directory</loc>
+  </url>
+  <url>
+    <loc>https://boston-keto-community.vercel.app/coaching</loc>
   </url>
 </urlset>

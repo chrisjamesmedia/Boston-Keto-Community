@@ -1,80 +1,69 @@
-import { ApplyForm } from "@/components/apply-form";
-import { ContactForm } from "@/components/contact-form";
 import { HeroEmailSignup } from "@/components/hero-email-signup";
-import { directoryListings } from "@/lib/directory";
+import { bookList, clinicianListings } from "@/lib/directory";
 import { upcomingPreviewEvents } from "@/lib/events";
+import { mealPartners } from "@/lib/meals";
 
 export default function Home() {
   const events = upcomingPreviewEvents(3);
-  const listings = directoryListings.slice(0, 3);
 
   return (
     <main>
       <section className="hero">
-        <div className="hero-inner">
+        <div className="hero-inner hero-split">
           <div className="hero-copy">
             <h1>A local hub for keto and metabolic therapies</h1>
             <p className="intro">
-              Boston Keto Community is the front door for people practicing ketogenic diets and metabolic therapies in Greater Boston and online. Find meals, events, and a public resource directory.
+              Boston Keto Community connects people practicing ketogenic diets and metabolic therapies in Greater Boston and online with meal partners, events, clinicians, and coaching.
             </p>
             <HeroEmailSignup />
-            <div className="hero-actions">
-              <a className="secondary" href="/meals">
-                Find meals and dining
-              </a>
-            </div>
           </div>
+          <figure className="hero-photo">
+            <img
+              src="/images/boston-common-fall.jpg"
+              alt="Boston Common in autumn with golden trees and fallen leaves"
+              width={1600}
+              height={1200}
+            />
+            <figcaption>Boston Common in autumn</figcaption>
+          </figure>
         </div>
       </section>
 
-      <section className="boston-banner">
-        <img
-          src="/images/boston-common-fall.jpg"
-          alt="Boston Common in autumn with golden trees and fallen leaves"
-          width={1600}
-          height={1200}
-        />
-        <p className="photo-credit">Boston Common in autumn</p>
-      </section>
-
-      <section className="section pillars">
-        <h2>Ketogenic &amp; metabolic therapies with enjoyment and ease</h2>
-        <div className="pillar-grid">
-          <article>
-            <h3>Meals</h3>
-            <p>Find ketogenic meals, butchers, bakeries, and dining-out options around Boston, plus Dad’s Keto Kitchen in Worcester.</p>
-            <a className="secondary" href="/meals">
-              See meal options
-            </a>
-          </article>
-          <article>
-            <h3>Events</h3>
-            <p>A curated calendar of Boston and online keto and metabolic therapy gatherings, with links to each host’s public page.</p>
-            <a className="secondary" href="/events">
-              Browse the calendar
-            </a>
-          </article>
-          <article>
-            <h3>Resource Directory</h3>
-            <p>Public clinicians, dietitians, coaches, meal providers, and community resources around Greater Boston and online.</p>
-            <a className="secondary" href="/directory">
-              Open the resource directory
-            </a>
-          </article>
+      <section className="coaching-spotlight">
+        <div className="coaching-spotlight-inner">
+          <div>
+            <h2>Keto and Metabolic Health Coaching</h2>
+            <p>
+              Keto and Metabolic Health Coaching for Chronic Illness and High Performance. Mood stability, focus, concentration, clarity, and consistent energy.
+            </p>
+          </div>
+          <a className="button" href="/coaching">
+            Explore coaching with Chris
+          </a>
         </div>
       </section>
 
-      <section className="section how" id="meals">
-        <h2>Meals from partners</h2>
-        <div>
-          <p>
-            Get ketogenic meals from local partners, or use the Greater Boston guide for meal prep, bakeries, butchers, and dining out. Dad’s Keto Kitchen still offers pickup and delivery in Central Massachusetts.
-          </p>
-          <p>
-            <a className="secondary" href="/meals">
-              See meal partners
-            </a>
-          </p>
+      <section className="section preview" id="meals">
+        <div className="preview-head">
+          <h2>Meal Partners</h2>
+          <a className="secondary" href="/meals">
+            See meal partners
+          </a>
+        </div>
+        <div className="card-list compact">
+          {mealPartners.map((partner) => (
+            <article className="info-card" key={partner.id}>
+              <h3>{partner.name}</h3>
+              <div className="card-meta">
+                <span className="pill">{partner.category}</span>
+                <span className="pill">{partner.location}</span>
+              </div>
+              <p>{partner.summary}</p>
+              <a className="secondary" href={partner.href} target="_blank" rel="noreferrer">
+                {partner.hrefLabel}
+              </a>
+            </article>
+          ))}
         </div>
       </section>
 
@@ -104,22 +93,38 @@ export default function Home() {
 
       <section className="section preview">
         <div className="preview-head">
-          <h2>Resource Directory</h2>
+          <h2>Clinician Directory &amp; Book List</h2>
           <a className="secondary" href="/directory">
-            View all listings
+            Open the clinician directory
           </a>
         </div>
         <div className="card-list compact">
-          {listings.map((listing) => (
+          {clinicianListings.map((listing) => (
             <article className="info-card" key={listing.id}>
               <h3>{listing.name}</h3>
               <div className="card-meta">
-                <span className="pill">{listing.category}</span>
+                <span className="pill">{listing.location}</span>
               </div>
-              <p>{listing.location}</p>
               <p>{listing.focus}</p>
+              <a className="secondary" href={listing.href} target="_blank" rel="noreferrer">
+                {listing.hrefLabel}
+              </a>
             </article>
           ))}
+        </div>
+        <div className="book-preview">
+          <h3>Book List</h3>
+          <ul className="book-preview-list">
+            {bookList.map((book) => (
+              <li key={book.id}>
+                <a href={"/directory#books"}>{book.title}</a>
+                <span>{book.author}</span>
+              </li>
+            ))}
+          </ul>
+          <a className="secondary" href="/directory#books">
+            Browse the book list
+          </a>
         </div>
       </section>
 
@@ -127,10 +132,10 @@ export default function Home() {
         <h2>About Chris James</h2>
         <div>
           <p>
-            A ketogenic diet made a huge difference in my own life—helping my migraines, energy, focus, and mental health. Sticking with it day to day is a lot easier when you have good food close by and people who get it.
+            I live with multiple brain and nervous system disorders, including chronic severe migraine, MCAS, attention deficit, episodic depression, and CPTSD. Ketogenic eating and metabolic health work have helped me build steadier energy, focus, clarity, and mood stability, and they have made a real difference with my migraines.
           </p>
           <p>
-            I started Boston Keto Community to connect people around Greater Boston with good keto meals, community dinners, local events, and helpful resources—and to build something welcoming and sustainable together.
+            I have spent more than five years coaching people one-on-one, starting with skiing and mountain biking, then writing, then wealth and investing. I started Boston Keto Community so people around Greater Boston and online can find good food, gatherings, clinicians, and practical support for ketogenic and metabolic therapies.
           </p>
           <p className="signature">
             Chris James
@@ -144,41 +149,6 @@ export default function Home() {
             width={1200}
             height={675}
           />
-        </div>
-      </section>
-
-      <section id="apply" className="apply">
-        <div className="apply-copy">
-          <h2>Community dinners &amp; apply to join</h2>
-          <p>
-            Boston Keto Community is a warm, grassroots place to connect with neighbors practicing or exploring ketogenic diets and metabolic therapies. Get invitations to optional community dinners to share recipes, ideas, and experiences.
-          </p>
-          <p>
-            Looking further ahead, we hope to host more regular community dinners and, over time, a shared community house where people can cook, eat, and gather. Tell us a little about yourself and how you would like to take part — dinners, events, peer support, meals, or volunteering — and we will follow up as the community takes shape.
-          </p>
-          <img
-            className="apply-photo"
-            src="/images/community-dinner.svg"
-            alt="Warm community dinner table set with whole-food ketogenic dishes"
-            width={1200}
-            height={675}
-          />
-        </div>
-        <div className="form-card">
-          <ApplyForm />
-        </div>
-      </section>
-
-      <section id="contact" className="contact section">
-        <div>
-          <h2>Contact Chris</h2>
-          <p>Have a question about meals, events, the resource directory, or a potential collaboration? Get in touch.</p>
-          <a className="profile-link" href="https://chrisjames.co">
-            Visit Chris James’s website
-          </a>
-        </div>
-        <div className="contact-card">
-          <ContactForm />
         </div>
       </section>
     </main>

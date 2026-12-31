@@ -4,10 +4,11 @@ export function SiteFooter() {
       <strong>Boston Keto Community</strong>
       <span>Organized by Chris James · Greater Boston</span>
       <span className="footer-links">
-        <a href="/meals">Meals</a>
+        <a href="/meals">Meal Partners</a>
         <a href="/events">Events</a>
-        <a href="/directory">Resource Directory</a>
-        <a href="/#contact">Contact</a>
+        <a href="/directory">Clinician Directory</a>
+        <a href="/coaching">Coaching</a>
+        <a href="https://chrisjames.co">Get in touch</a>
       </span>
     </footer>
   );

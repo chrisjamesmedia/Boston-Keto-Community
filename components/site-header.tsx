@@ -24,7 +24,7 @@ export function SiteHeader() {
       </button>
       <nav id="site-nav" className={open ? "nav-links open" : "nav-links"} aria-label="Main navigation">
         {navItems.map((item) => {
-          const current = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+          const current = pathname === item.href || pathname.startsWith(item.href + "/");
           return (
             <a
               key={item.href}
@@ -36,9 +36,6 @@ export function SiteHeader() {
             </a>
           );
         })}
-        <a className="button small nav-cta" href="/#apply" onClick={() => setOpen(false)}>
-          Apply to join
-        </a>
       </nav>
     </header>
   );

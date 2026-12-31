@@ -32,7 +32,7 @@ export function HeroEmailSignup() {
   if (status === "success") {
     return (
       <div className="hero-signup-success" role="status">
-        <p>You’re on the list. We’ll share Boston keto events, dinners, and local meal updates by email.</p>
+        <p>You’re on the list for the monthly newsletter.</p>
         <button className="textlink hero-reset" type="button" onClick={() => setStatus("idle")}>
           Add another email
         </button>
@@ -41,7 +41,7 @@ export function HeroEmailSignup() {
   }
 
   return (
-    <form className="hero-signup" onSubmit={submit} aria-label="Join the email list">
+    <form className="hero-signup" onSubmit={submit} aria-label="Get the monthly newsletter">
       <div className="hero-signup-row">
         <label className="sr-only" htmlFor="hero-email">
           Email address
@@ -59,7 +59,7 @@ export function HeroEmailSignup() {
           <input name="website" tabIndex={-1} autoComplete="off" />
         </div>
         <button className="button" type="submit" disabled={status === "loading"}>
-          {status === "loading" ? "Joining…" : "Join"}
+          {status === "loading" ? "Joining…" : "Get the monthly newsletter"}
         </button>
       </div>
       {error && (

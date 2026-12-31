@@ -10,7 +10,7 @@ export const eventSubmissionSchema = z.object({
   location: z.string().trim().min(1).max(160),
   url: z.string().trim().url().max(300).optional().or(z.literal("")),
   details: z.string().trim().min(1).max(1500),
-  consent: z.literal(true),
+  consent: z.boolean().optional(),
   website: z.string().max(0).optional(),
 });
 
@@ -24,6 +24,6 @@ export const directorySubmissionSchema = z.object({
   url: z.string().trim().url().max(300).optional().or(z.literal("")),
   focus: z.string().trim().min(1).max(500),
   notes: z.string().trim().max(1500).optional(),
-  consent: z.literal(true),
+  consent: z.boolean().optional(),
   website: z.string().max(0).optional(),
 });

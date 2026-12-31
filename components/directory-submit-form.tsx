@@ -25,7 +25,7 @@ export function DirectorySubmitForm({ kind, heading }: DirectorySubmitFormProps)
           ...Object.fromEntries(fd),
           kind,
           category: meal ? "Meal Providers" : fd.get("category"),
-          consent: fd.get("consent") === "on",
+          consent: true,
         }),
       });
       const j = (await r.json()) as { error?: string };
@@ -97,9 +97,6 @@ export function DirectorySubmitForm({ kind, heading }: DirectorySubmitFormProps)
       <div className="trap" aria-hidden="true">
         <input name="website" tabIndex={-1} autoComplete="off" />
       </div>
-      <label className="consent">
-        <input type="checkbox" name="consent" required /> I agree to be contacted about this suggestion.
-      </label>
       {error && (
         <p className="error" role="alert">
           {error}

@@ -6,7 +6,7 @@ import "./globals.css";
 
 const title = "Boston Keto Community | Keto & Metabolic Therapies in Greater Boston";
 const description =
-  "A Greater Boston and online hub for keto and metabolic therapies: meal partners, community events, a public resource directory, and an email list for local updates.";
+  "A Greater Boston and online hub for keto and metabolic therapies: meal partners, community events, a clinician directory, coaching, and a monthly newsletter.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -37,14 +37,14 @@ const structuredData = {
       "@type": "Service",
       "@id": siteUrl + "/#meal-prep",
       name: "Ketogenic meal partners",
-      serviceType: "Ketogenic meal providers and community dinners",
+      serviceType: "Ketogenic meal providers",
       provider: { "@id": siteUrl + "/#organization" },
       areaServed: [
         { "@type": "AdministrativeArea", name: "Greater Boston, Massachusetts" },
         { "@type": "AdministrativeArea", name: "Massachusetts" },
       ],
       url: siteUrl + "/meals",
-      description: "A guide to ketogenic meal partners serving Greater Boston and Massachusetts, plus optional community dinners.",
+      description: "Vetted ketogenic meal partners serving Greater Boston and Massachusetts.",
     },
     {
       "@type": "WebSite",

@@ -1,5 +1,4 @@
 import { insertContactMessage } from "@/lib/data";
-import { consentTimestamp, firstNameFromFullName, upsertEmailSubscriber } from "@/lib/email-list";
 import { clip, notifyOrganizer } from "@/lib/notify";
 import { z } from "zod";
 
@@ -8,8 +7,6 @@ const schema = z.object({
   email: z.string().trim().email().max(254).transform((value) => value.toLowerCase()),
   format: z.enum(["Greater Boston", "Online"]),
   help: z.string().trim().min(1).max(1200),
-  consent: z.literal(true),
-  joinEmailList: z.boolean().optional(),
   website: z.string().max(0).optional(),
 });
 
@@ -20,8 +17,8 @@ export async function POST(request: Request) {
     const parsed = schema.safeParse(JSON.parse(raw));
     if (!parsed.success) return Response.json({ error: "Please check the required fields and try again." }, { status: 400 });
 
-    const { name, email, format, help, joinEmailList } = parsed.data;
-    const message = ["Coaching intro request", `Location / format: ${format}`, `Looking for help with: ${help}`].join("\n");
+    const { name, email, format, help } = parsed.data;
+    const message = ["Coaching inquiry", `Where based: ${format}`, `Hoping to work on: ${help}`].join("\n");
 
     await insertContactMessage({
       name,
@@ -30,23 +27,14 @@ export async function POST(request: Request) {
       kind: "coaching",
     });
 
-    if (joinEmailList) {
-      await upsertEmailSubscriber({
-        email,
-        firstName: firstNameFromFullName(name),
-        consentedAt: consentTimestamp(),
-      });
-    }
-
     await notifyOrganizer({
-      subject: "New Boston Keto Community coaching intro request",
+      subject: "New Boston Keto Community coaching inquiry",
       text: [
-        "Someone requested a coaching intro call.",
+        "Someone inquired about coaching availability.",
         `Name: ${name}`,
         `Email: ${email}`,
-        `Location / format: ${format}`,
-        `Email list: ${joinEmailList ? "yes" : "no"}`,
-        `Looking for help with: ${clip(help)}`,
+        `Where based: ${format}`,
+        `Hoping to work on: ${clip(help)}`,
       ].join("\n"),
     });
 
