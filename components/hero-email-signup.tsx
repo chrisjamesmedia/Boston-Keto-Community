@@ -59,7 +59,7 @@ export function HeroEmailSignup() {
           <input name="website" tabIndex={-1} autoComplete="off" />
         </div>
         <button className="button" type="submit" disabled={status === "loading"}>
-          {status === "loading" ? "Joining…" : "Get the monthly newsletter"}
+          {status === "loading" ? "Joining…" : "Get Newsletter"}
         </button>
       </div>
       {error && (

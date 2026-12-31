@@ -223,7 +223,7 @@ test("homepage hero, pillars heading, About story, and single hero email signup"
   assert.doesNotMatch(home, /className="weekly"|Email list<\/dt>|Non-clinical support|Three ways in/);
   assert.doesNotMatch(css, /\.weekly/);
   assert.match(home, /boston-common-fall\.jpg/);
-  assert.match(home, /Get the monthly newsletter|HeroEmailSignup/);
+  assert.match(home, /Get Newsletter|HeroEmailSignup/);
   assert.match(home, /hero-split/);
   assert.match(home, /Keto and Metabolic Health Coaching/);
   assert.doesNotMatch(home, /Find meals and dining/);
