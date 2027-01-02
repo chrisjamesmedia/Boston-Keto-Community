@@ -50,6 +50,13 @@ export default function Home() {
             See meal partners
           </a>
         </div>
+        <div className="home-custom-meals">
+          <div>
+            <h3>Custom Keto Meal Service</h3>
+            <p>We coordinate a keto nutritionist and a personal chef or meal-prep cook around your goals and dietary needs, wherever you live.</p>
+          </div>
+          <a className="button" href="/meals#custom-meals">Explore custom meals</a>
+        </div>
         <div className="card-list compact">
           {mealPartners.map((partner) => (
             <article className="info-card" key={partner.id}>

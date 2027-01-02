@@ -49,6 +49,9 @@ export default function CoachingPage() {
             <li>Tracking energy, mood, focus, clarity, and headaches.</li>
             <li>Weekly accountability so the plan holds up in a busy week.</li>
           </ul>
+          <p className="coaching-meals-link">
+            Working together can include matching you with a vetted local chef or meal-prep cook through our <a className="inline-link" href="/meals#custom-meals">Custom Keto Meal Service</a>. When you need clinical guidance or help with therapeutic ketogenic ratios, I can connect you with an outside keto nutritionist or psychiatrist.
+          </p>
         </div>
       </section>
 

@@ -305,3 +305,86 @@ test("new editorial photos are bundled locally and wired into homepage and meals
     assert.match(home, /<HeroEmailSignup \/>/);
   assert.match(meals, /keto-meal\.svg/);
 });
+
+
+test("meals page features custom keto meal service and inquiry form above vetted partners", () => {
+  const load = (file) => readFileSync(new URL(file, import.meta.url), "utf8");
+  const meals = load("../app/meals/page.tsx");
+  const form = load("../components/custom-meals-form.tsx");
+  const api = load("../app/api/meal-inquiry/route.ts");
+  const home = load("../app/page.tsx");
+  const coaching = load("../app/coaching/page.tsx");
+  assert.match(meals, /<h1>Custom Keto Meal Service<\/h1>/);
+  assert.match(meals, /wherever you live/);
+  assert.match(meals, /vetted keto nutritionist/);
+  assert.match(meals, /personal chef or meal-prep cook/);
+  assert.ok(meals.includes('<a href="/coaching">1:1 coaching</a>'));
+  assert.ok(meals.includes("<CustomMealsForm />"));
+  assert.ok(meals.includes("<h2>Vetted Meal Partners</h2>"));
+  assert.ok(meals.indexOf("Custom Keto Meal Service</h1>") < meals.indexOf("Vetted Meal Partners</h2>"));
+  assert.ok(meals.indexOf("<CustomMealsForm />") < meals.indexOf("mealPartners.map"));
+  assert.deepEqual(
+    mealPartners.map((listing) => listing.name),
+    ["Dad’s Keto Kitchen", "Natasha Wellness", "Walden Local Meat Co."],
+  );
+  assert.equal((meals.match(/<article\b/g) || []).length, 1);
+  assert.match(meals, /mealPartners\.map/);
+  for (const label of ["Name", "Email", "Where are you located?", "Dietary goals &amp; meal needs"]) {
+    assert.ok(form.includes(label), "missing form label: " + label);
+  }
+  for (const field of ["name", "email", "location", "dietaryNeeds"]) {
+    const start = form.indexOf('name="' + field + '"');
+    const match = start < 0 ? null : [form.slice(start, form.indexOf("/>", start))];
+    assert.ok(match, "missing form field: " + field);
+    assert.match(match[0], /\brequired\b/);
+  }
+  assert.match(form, /<textarea\s+name="dietaryNeeds"/);
+  assert.match(form, /Inquire about custom meals/);
+  assert.ok(form.includes('fetch("/api/meal-inquiry"'));
+  assert.ok(form.includes('method: "POST"'));
+  assert.ok(form.includes("https://calendly.com/chrisjames3"));
+  assert.match(form, /Book a free intro call/);
+  assert.doesNotMatch(form + meals, /type="checkbox"|consent/i);
+  assert.match(api, /insertContactMessage/);
+  assert.ok(api.includes("[Custom Keto Meal Service]"));
+  const homeMeals = home.slice(home.indexOf('id="meals"'), home.indexOf("<h2>Upcoming events"));
+  assert.match(homeMeals, /Custom Keto Meal Service/);
+  assert.ok(homeMeals.includes('href="/meals#custom-meals"'));
+  assert.match(homeMeals, /mealPartners\.map/);
+  assert.match(coaching, /vetted local chef or meal-prep cook/);
+  assert.match(coaching, /outside keto nutritionist or psychiatrist/);
+  assert.ok(coaching.includes('href="/meals#custom-meals"'));
+});
+
+test("public site has no disclaimers, eyebrow labels, or pricing", async () => {
+  const { readdirSync } = await import("node:fs");
+  const components = readdirSync(new URL("../components/", import.meta.url))
+    .filter((name) => /^(coaching-form|custom-meals-form|hero-email-signup|site-footer|site-header|directory-submit-form|event-submit-form|newsletter-signup)\.tsx$/.test(name))
+    .map((name) => "../components/" + name);
+  assert.ok(components.includes("../components/custom-meals-form.tsx"));
+  const files = [
+    "../app/page.tsx",
+    "../app/meals/page.tsx",
+    "../app/coaching/page.tsx",
+    "../app/events/page.tsx",
+    "../app/events/events-browser.tsx",
+    "../app/directory/page.tsx",
+    "../app/layout.tsx",
+    "../lib/meals.ts",
+    "../lib/directory.ts",
+    "../lib/events.ts",
+    "../lib/site.ts",
+    ...components,
+  ];
+  for (const file of files) {
+    const text = readFileSync(new URL(file, import.meta.url), "utf8");
+    assert.doesNotMatch(
+      text,
+      /non-clinical|nonclinical|informational|medical advice|disclaimer|I agree to be contacted|not endorsements|not affiliated|not a clinician/i,
+      file,
+    );
+    assert.doesNotMatch(text, /eyebrow|kicker/i, file);
+    const copy = text.replace(/\$\{[^}]*\}/g, "");
+    assert.doesNotMatch(copy, /\$\s*\d|sliding[ -]scale|\bpric(?:e|es|ing)\b|\bper hour\b|\/hr\b/i, file);
+  }
+});

@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm";
+import { desc, inArray } from "drizzle-orm";
 import { getD1, getDb } from "@/db";
 import {
   applications,
@@ -213,7 +213,7 @@ export async function listCoachingMessages() {
     return getDb()
       .select()
       .from(contactMessages)
-      .where(eq(contactMessages.kind, "coaching"))
+      .where(inArray(contactMessages.kind, ["coaching", "meals"]))
       .orderBy(desc(contactMessages.createdAt));
   }
   return sql<{
@@ -225,7 +225,7 @@ export async function listCoachingMessages() {
     created_at: string;
   }>(
     `select id, name, email, kind, message, created_at
-     from contact_messages where kind = $1 order by created_at desc`,
-    ["coaching"],
+     from contact_messages where kind IN ($1, $2) order by created_at desc`,
+    ["coaching", "meals"],
   );
 }
