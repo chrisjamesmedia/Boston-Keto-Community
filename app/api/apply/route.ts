@@ -6,6 +6,15 @@ import { z } from "zod";
 
 const joinEmailList = z.boolean().optional();
 
+const joinSchema = z.object({
+  kind: z.literal("join"),
+  name: z.string().trim().min(1).max(120),
+  email: z.string().trim().email().max(254).transform((v) => v.toLowerCase()),
+  neighborhood: z.string().trim().min(1).max(120),
+  reason: z.string().trim().max(800).optional(),
+  website: z.string().max(0).optional(),
+});
+
 const legacySchema = z.object({
   name: z.string().trim().min(1).max(120),
   email: z.string().trim().email().max(254).transform((v) => v.toLowerCase()),
@@ -51,6 +60,38 @@ export async function POST(request: Request) {
     const raw = await request.text();
     if (raw.length > 5000) return Response.json({ error: "Request too large." }, { status: 413 });
     const payload = JSON.parse(raw);
+    const join = joinSchema.safeParse(payload);
+    if (join.success) {
+      const note = join.data.reason || "";
+      await insertApplication({
+        name: join.data.name,
+        email: join.data.email,
+        neighborhood: join.data.neighborhood,
+        meals: "Not sure",
+        dinners: "Maybe",
+        interest: "Community only",
+        reason: note ? "[Join] " + note : "[Join] Joined Boston Keto Community",
+        availability: "Join Boston Keto Community (WhatsApp + Luma)",
+        costSharing: "I'd like to learn more",
+      });
+      await upsertEmailSubscriber({
+        email: join.data.email,
+        firstName: firstNameFromFullName(join.data.name),
+        consentedAt: consentTimestamp(),
+      });
+      await notifyOrganizer({
+        subject: "New Boston Keto Community member",
+        text: [
+          "Someone joined Boston Keto Community.",
+          "Name: " + join.data.name,
+          "Email: " + join.data.email,
+          "Neighborhood / town: " + join.data.neighborhood,
+          "What brings them here: " + clip(note),
+        ].join("\n"),
+      });
+      return Response.json({ ok: true });
+    }
+
     const community = communitySchema.safeParse(payload);
     if (community.success) {
       await insertApplication({

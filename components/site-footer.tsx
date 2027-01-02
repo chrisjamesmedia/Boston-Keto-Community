@@ -8,6 +8,7 @@ export function SiteFooter() {
         <a href="/events">Events</a>
         <a href="/directory">Clinician Directory</a>
         <a href="/coaching">Coaching</a>
+        <a href="/#join">Join</a>
         <a href="https://chrisjames.co">Get in touch</a>
       </span>
     </footer>

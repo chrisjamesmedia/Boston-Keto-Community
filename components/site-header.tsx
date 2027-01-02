@@ -24,11 +24,13 @@ export function SiteHeader() {
       </button>
       <nav id="site-nav" className={open ? "nav-links open" : "nav-links"} aria-label="Main navigation">
         {navItems.map((item) => {
-          const current = pathname === item.href || pathname.startsWith(item.href + "/");
+          const isJoin = item.href === "/#join";
+          const current = !isJoin && (pathname === item.href || pathname.startsWith(item.href + "/"));
           return (
             <a
               key={item.href}
               href={item.href}
+              className={isJoin ? "nav-cta" : undefined}
               aria-current={current ? "page" : undefined}
               onClick={() => setOpen(false)}
             >

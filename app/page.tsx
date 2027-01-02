@@ -1,4 +1,5 @@
 import { HeroEmailSignup } from "@/components/hero-email-signup";
+import { JoinCommunityForm } from "@/components/join-community-form";
 import { bookList, clinicianListings } from "@/lib/directory";
 import { upcomingPreviewEvents } from "@/lib/events";
 import { mealPartners } from "@/lib/meals";
@@ -26,6 +27,37 @@ export default function Home() {
             />
             <figcaption>Boston Common in autumn</figcaption>
           </figure>
+        </div>
+      </section>
+
+      <section className="join-section" id="join">
+        <div className="join-inner">
+          <div className="join-copy">
+            <h2>Join Boston Keto Community</h2>
+            <p className="join-lead">
+              A grassroots Greater Boston hub for people practicing ketogenic diets and metabolic therapies, inspired by Metabolic Collective. Join and get connected with neighbors who get it.
+            </p>
+            <h3 className="join-benefits-title">What you get when you join</h3>
+            <ul className="join-benefits">
+              <li>
+                <strong>Private Greater Boston WhatsApp group</strong>
+                <span>Swap local meal tips, restaurant finds, butcher and chef recommendations, and day-to-day support with neighbors practicing keto and metabolic therapies.</span>
+              </li>
+              <li>
+                <strong>Luma invites to local meetups &amp; dinners</strong>
+                <span>First word on casual Greater Boston keto dinners, coffee walks, and area gatherings.</span>
+              </li>
+              <li>
+                <strong>Monthly Boston Keto note</strong>
+                <span>Curated local and online events, new vetted meal partners, and clinician and book updates.</span>
+              </li>
+              <li>
+                <strong>Direct local network</strong>
+                <span>Connect with others in Greater Boston exploring ketogenic diets for migraines, mental health, chronic illness, and steady energy.</span>
+              </li>
+            </ul>
+          </div>
+          <JoinCommunityForm />
         </div>
       </section>
 

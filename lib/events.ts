@@ -128,9 +128,9 @@ export const communityEvents: CommunityEvent[] = [
     whenLabel: "Periodic in-person Boston gatherings",
     location: "Greater Boston",
     summary:
-      "Optional local dinners and meetups for people practicing ketogenic diets and metabolic therapies. Express interest through the contact or apply flow; dates are shared as gatherings are planned.",
-    href: "/#apply",
-    hrefLabel: "Express interest",
+      "Optional local dinners and meetups for people practicing ketogenic diets and metabolic therapies. Join Boston Keto Community to get Luma invites as gatherings are planned.",
+    href: "/#join",
+    hrefLabel: "Join to get invites",
   },
   {
     id: "lowcarbusa-san-antonio-2027",

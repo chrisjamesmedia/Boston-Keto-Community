@@ -8,4 +8,5 @@ export const navItems = [
   { href: "/events", label: "Events" },
   { href: "/directory", label: "Clinician Directory" },
   { href: "/coaching", label: "Coaching" },
+  { href: "/#join", label: "Join" },
 ] as const;

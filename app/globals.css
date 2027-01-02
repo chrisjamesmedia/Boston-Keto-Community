@@ -245,3 +245,23 @@ footer a{text-decoration:underline}
   .home-custom-meals{flex-direction:column;align-items:flex-start;gap:16px;padding:20px 18px}
 }
 .coaching-meals-link{margin-top:18px}
+.join-section{background:var(--sage);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.join-inner{max-width:1140px;margin:auto;padding:56px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px;align-items:start}
+.join-copy h2{margin-bottom:16px}
+.join-lead{font-size:1.08rem;color:#315264;max-width:560px}
+.join-benefits-title{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:1.45rem;margin:28px 0 14px}
+.join-benefits{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.join-benefits li{position:relative;padding-left:26px}
+.join-benefits li::before{content:"";position:absolute;left:0;top:.55em;width:11px;height:11px;border-radius:50%;background:var(--deep)}
+.join-benefits strong{display:block;font-size:1.04rem}
+.join-benefits span{display:block;color:#315264;font-size:.98rem;margin-top:2px}
+.join-form .fields{gap:12px}
+.join-form textarea{min-height:76px}
+.join-form .optional{font-weight:400;color:var(--muted)}
+.join-success p{color:var(--ink)}
+.nav-links a.nav-cta{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 18px;border-radius:999px;background:var(--deep);color:var(--cream);font-weight:600}
+.nav-links a.nav-cta:hover{background:var(--blue);text-decoration:none}
+@media(max-width:850px){
+  .join-inner{grid-template-columns:minmax(0,1fr);gap:26px;padding:36px 22px}
+  .nav-links a.nav-cta{width:100%}
+}

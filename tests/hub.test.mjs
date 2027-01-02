@@ -359,7 +359,7 @@ test("meals page features custom keto meal service and inquiry form above vetted
 test("public site has no disclaimers, eyebrow labels, or pricing", async () => {
   const { readdirSync } = await import("node:fs");
   const components = readdirSync(new URL("../components/", import.meta.url))
-    .filter((name) => /^(coaching-form|custom-meals-form|hero-email-signup|site-footer|site-header|directory-submit-form|event-submit-form|newsletter-signup)\.tsx$/.test(name))
+    .filter((name) => /^(coaching-form|custom-meals-form|hero-email-signup|site-footer|site-header|directory-submit-form|event-submit-form|newsletter-signup|join-community-form)\.tsx$/.test(name))
     .map((name) => "../components/" + name);
   assert.ok(components.includes("../components/custom-meals-form.tsx"));
   const files = [
@@ -387,4 +387,36 @@ test("public site has no disclaimers, eyebrow labels, or pricing", async () => {
     const copy = text.replace(/\$\{[^}]*\}/g, "");
     assert.doesNotMatch(copy, /\$\s*\d|sliding[ -]scale|\bpric(?:e|es|ing)\b|\bper hour\b|\/hr\b/i, file);
   }
+});
+test("join section, nav Join link, and simple join form are in place", () => {
+  const site = readFileSync(new URL("../lib/site.ts", import.meta.url), "utf8");
+  const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+  const form = readFileSync(new URL("../components/join-community-form.tsx", import.meta.url), "utf8");
+  const api = readFileSync(new URL("../app/api/apply/route.ts", import.meta.url), "utf8");
+  const events = readFileSync(new URL("../lib/events.ts", import.meta.url), "utf8");
+  assert.match(site, /href: "\/#join", label: "Join"/);
+  assert.match(home, /id="join"/);
+  const join = home.slice(home.indexOf('id="join"'), home.indexOf("coaching-spotlight"));
+  assert.match(join, /<h2>Join Boston Keto Community<\/h2>/);
+  assert.match(join, /What you get when you join/);
+  assert.match(join, /Private Greater Boston WhatsApp group/);
+  assert.match(join, /Luma invites to local meetups/);
+  assert.match(join, /Monthly Boston Keto note/);
+  assert.match(join, /Direct local network/);
+  assert.match(join, /inspired by Metabolic Collective/);
+  assert.doesNotMatch(join, /partner(?:ship)? with Metabolic Collective|official/i);
+  assert.match(join, /<JoinCommunityForm \/>/);
+  assert.ok(home.indexOf('id="join"') < home.indexOf("coaching-spotlight"));
+  assert.match(home, /Get Newsletter|>/);
+  for (const field of ['name="name"', 'name="email"', 'name="neighborhood"', 'name="reason"']) {
+    assert.ok(form.includes(field), field);
+  }
+  assert.match(form, /Neighborhood \/ town/);
+  assert.match(form, /What brings you here\?/);
+  assert.match(form, /Join Boston Keto Community/);
+  assert.match(form, /fetch\("\/api\/apply"/);
+  assert.match(form, /WhatsApp group invite and upcoming Luma events/);
+  assert.doesNotMatch(form, /type="checkbox"|consent/i);
+  assert.match(api, /kind: z\.literal\("join"\)/);
+  assert.doesNotMatch(events, /\/#apply/);
 });
