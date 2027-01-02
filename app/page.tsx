@@ -35,29 +35,40 @@ export default function Home() {
           <div className="join-copy">
             <h2>Join Boston Keto Community</h2>
             <p className="join-lead">
-              A grassroots Greater Boston hub for people practicing ketogenic diets and metabolic therapies, inspired by Metabolic Collective. Join and get connected with neighbors who get it.
+              A grassroots Greater Boston hub for people practicing ketogenic diets and metabolic therapies, inspired by Metabolic Collective. Sign up for the newsletter and our local member list.
             </p>
             <h3 className="join-benefits-title">What you get when you join</h3>
             <ul className="join-benefits">
-              <li>
-                <strong>Private Greater Boston WhatsApp group</strong>
-                <span>Swap local meal tips, restaurant finds, butcher and chef recommendations, and day-to-day support with neighbors practicing keto and metabolic therapies.</span>
-              </li>
-              <li>
-                <strong>Luma invites to local meetups &amp; dinners</strong>
-                <span>First word on casual Greater Boston keto dinners, coffee walks, and area gatherings.</span>
-              </li>
               <li>
                 <strong>Monthly Boston Keto note</strong>
                 <span>Curated local and online events, new vetted meal partners, and clinician and book updates.</span>
               </li>
               <li>
-                <strong>Direct local network</strong>
-                <span>Connect with others in Greater Boston exploring ketogenic diets for migraines, mental health, chronic illness, and steady energy.</span>
+                <strong>Private Greater Boston WhatsApp group (coming soon)</strong>
+                <span>Once we reach a critical mass of Greater Boston members, we’ll launch a private WhatsApp group where you can swap local meal tips, restaurant finds, butcher and chef recommendations, and day-to-day support.</span>
+              </li>
+              <li>
+                <strong>Luma invites to local meetups &amp; dinners (coming soon)</strong>
+                <span>We’ll launch a Luma meetup calendar at the same time and invite members to casual Greater Boston keto dinners, coffee walks, and area gatherings.</span>
               </li>
             </ul>
           </div>
           <JoinCommunityForm />
+        </div>
+      </section>
+
+      <section className="section how" id="why-boston">
+        <h2>Why Boston? Metabolic psychiatry and ketogenic therapy</h2>
+        <div>
+          <p>
+            The ketogenic diet was developed more than a century ago as a neurological treatment for epilepsy. Today, therapeutic ketogenic diets and other metabolic therapies are reshaping how clinicians and patients think about brain energy, migraines, mood stability, and chronic neurological and psychiatric conditions.
+          </p>
+          <p>
+            Greater Boston became a hub for metabolic psychiatry through research and clinical work at Harvard Medical School and McLean Hospital exploring the connections between metabolism and mental health. Dr. Christopher Palmer, a Harvard psychiatrist, brought these ideas to a wider audience in his book <em>Brain Energy</em> and founded <a className="inline-link" href="https://mh2.health/" target="_blank" rel="noreferrer">MH²</a>, a metabolic health clinic in Wellesley. In nearby Arlington, <a className="inline-link" href="https://accordmh.com/" target="_blank" rel="noreferrer">Accord</a> offers a residential metabolic psychiatry program.
+          </p>
+          <p>
+            Research and clinics have helped this work grow, and practicing a ketogenic lifestyle day to day also takes good food, trusted local suppliers and chefs, and neighbors who understand. Boston Keto Community brings these resources together and helps people find others nearby who are on a similar path.
+          </p>
         </div>
       </section>
 
@@ -171,10 +182,10 @@ export default function Home() {
         <h2>About Chris James</h2>
         <div>
           <p>
-            I live with multiple brain and nervous system disorders, including chronic severe migraine, MCAS, attention deficit, episodic depression, and CPTSD. Ketogenic eating and metabolic health work have helped me build steadier energy, focus, clarity, and mood stability, and they have made a real difference with my migraines.
+            I suffered from multiple brain and nervous system disorders, including chronic severe migraines, MCAS, attention deficit, episodic depression, and CPTSD. A therapeutic ketogenic diet and other metabolic therapies were critical to my recovery. They helped me rebuild mood stability, focus, clarity, and consistent energy.
           </p>
           <p>
-            I have spent more than five years coaching people one-on-one, starting with skiing and mountain biking, then writing, then wealth and investing. I started Boston Keto Community so people around Greater Boston and online can find good food, gatherings, clinicians, and practical support for ketogenic and metabolic therapies.
+            I wanted others to have access to similar support, so I started Boston Keto Community to help people in Greater Boston and online find good food, gatherings, clinicians, and practical help with ketogenic and metabolic therapies.
           </p>
           <p className="signature">
             Chris James

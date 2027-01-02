@@ -32,10 +32,10 @@ export default function CoachingPage() {
         <h2>My background &amp; story</h2>
         <div>
           <p>
-            I have spent more than five years coaching people one-on-one, starting with skiing and mountain biking, then writing coaching, then wealth and investing. The through-line is 1:1 clarity, practical plans, and follow-through.
+            I suffered from multiple brain and nervous system disorders, including chronic severe migraines, MCAS, attention deficit, episodic depression, and CPTSD. A therapeutic ketogenic diet and other metabolic therapies were critical to my recovery. They helped me rebuild mood stability, focus, clarity, and consistent energy, and that experience led me to start coaching others in ketogenic and metabolic health.
           </p>
           <p>
-            I live with multiple brain and nervous system disorders, including chronic severe migraine, MCAS, attention deficit, episodic depression, and CPTSD. Ketogenic eating and metabolic health work have helped me build steadier energy, focus, clarity, and mood stability.
+            I have more than five years of one-on-one coaching experience, starting with skiing and mountain biking, then writing, then wealth and investing. In all of these fields, I helped people set clear goals, make practical plans, and follow through, and I bring that same experience to my coaching now.
           </p>
         </div>
       </section>

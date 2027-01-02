@@ -128,7 +128,7 @@ export const communityEvents: CommunityEvent[] = [
     whenLabel: "Periodic in-person Boston gatherings",
     location: "Greater Boston",
     summary:
-      "Optional local dinners and meetups for people practicing ketogenic diets and metabolic therapies. Join Boston Keto Community to get Luma invites as gatherings are planned.",
+      "Optional local dinners and meetups for people practicing ketogenic diets and metabolic therapies. Join Boston Keto Community for the newsletter and to hear when we launch the WhatsApp group and Luma meetup calendar, once we reach a critical mass of Greater Boston members.",
     href: "/#join",
     hrefLabel: "Join to get invites",
   },

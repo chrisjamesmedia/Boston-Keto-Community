@@ -38,7 +38,7 @@ export function JoinCommunityForm() {
       <div className="form-card success join-success" role="status">
         <h3>Welcome to Boston Keto Community!</h3>
         <p>
-          You’re on the list for the Greater Boston WhatsApp group invite and upcoming Luma events. Chris will be in touch soon.
+          You’re now on the newsletter and our local member list. Once we reach a critical mass of Greater Boston members, we’ll email you an invitation to the private WhatsApp group and share the Luma meetup calendar.
         </p>
       </div>
     );

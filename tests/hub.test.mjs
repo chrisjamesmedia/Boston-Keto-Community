@@ -396,13 +396,15 @@ test("join section, nav Join link, and simple join form are in place", () => {
   const events = readFileSync(new URL("../lib/events.ts", import.meta.url), "utf8");
   assert.match(site, /href: "\/#join", label: "Join"/);
   assert.match(home, /id="join"/);
-  const join = home.slice(home.indexOf('id="join"'), home.indexOf("coaching-spotlight"));
+  const join = home.slice(home.indexOf('id="join"'), home.indexOf("</section>", home.indexOf('id="join"')));
   assert.match(join, /<h2>Join Boston Keto Community<\/h2>/);
   assert.match(join, /What you get when you join/);
   assert.match(join, /Private Greater Boston WhatsApp group/);
   assert.match(join, /Luma invites to local meetups/);
   assert.match(join, /Monthly Boston Keto note/);
-  assert.match(join, /Direct local network/);
+  assert.match(join, /local member list/);
+  assert.match(join, /critical mass of Greater Boston members/);
+  assert.match(join, /coming soon/);
   assert.match(join, /inspired by Metabolic Collective/);
   assert.doesNotMatch(join, /partner(?:ship)? with Metabolic Collective|official/i);
   assert.match(join, /<JoinCommunityForm \/>/);
@@ -415,8 +417,26 @@ test("join section, nav Join link, and simple join form are in place", () => {
   assert.match(form, /What brings you here\?/);
   assert.match(form, /Join Boston Keto Community/);
   assert.match(form, /fetch\("\/api\/apply"/);
-  assert.match(form, /WhatsApp group invite and upcoming Luma events/);
+  assert.match(form, /newsletter and our local member list/);
+  assert.match(form, /critical mass of Greater Boston members/);
+  assert.match(form, /private WhatsApp group.*Luma meetup calendar/);
   assert.doesNotMatch(form, /type="checkbox"|consent/i);
   assert.match(api, /kind: z\.literal\("join"\)/);
   assert.doesNotMatch(events, /\/#apply/);
+});
+
+test("recovery bios and Boston metabolic psychiatry section are in place", () => {
+  const home = readFileSync(new URL("../app/page.tsx", import.meta.url), "utf8");
+  const coaching = readFileSync(new URL("../app/coaching/page.tsx", import.meta.url), "utf8");
+  for (const page of [home, coaching]) {
+    assert.match(page, /I suffered from multiple brain and nervous system disorders/);
+    assert.match(page, /A therapeutic ketogenic diet and other metabolic therapies were critical to my recovery/);
+    assert.doesNotMatch(page, /I live with multiple brain/);
+  }
+  const start = home.indexOf('id="why-boston"');
+  assert.ok(start >= 0);
+  const story = home.slice(start, home.indexOf("</section>", start));
+  for (const name of ["Harvard Medical School", "McLean Hospital", "Christopher Palmer", "MH²", "Accord", "epilepsy"]) {
+    assert.ok(story.includes(name), name);
+  }
 });
